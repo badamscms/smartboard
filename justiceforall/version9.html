@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>And Justice For All</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* ============ THEME TOKENS ============ */
+:root{
+  --bg:#f6f5f1; --surface:#ffffff; --surface-2:#f1efe9; --border:#e2dfd6;
+  --text:#1d2330; --muted:#5d6676; --faint:#8a93a2;
+  --accent:#1f3a5f; --accent-ink:#ffffff; --accent-soft:#e7edf5; --red:#b8402f;
+  --modern:#33457a;
+  --hl-key:rgba(250,204,21,.42); --hl-key-line:#d4a90a;
+  --hl-ev:rgba(34,197,94,.28);  --hl-ev-line:#1f9d55;
+  --shadow:0 1px 2px rgba(20,25,35,.05),0 10px 30px rgba(20,25,35,.07);
+  --radius:14px;
+  --read-size:1.18rem;
+}
+:root[data-theme="dark"]{
+  --bg:#111318; --surface:#191c22; --surface-2:#22262e; --border:#2f343e;
+  --text:#e7e9ed; --muted:#a2abba; --faint:#7d8696;
+  --accent:#a9c1e8; --accent-ink:#111318; --accent-soft:#1f2a3b; --red:#f09482;
+  --modern:#bccaf5;
+  --hl-key:rgba(250,204,21,.30); --hl-key-line:#facc15;
+  --hl-ev:rgba(74,222,128,.25);  --hl-ev-line:#4ade80;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:"DM Sans",system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.5;-webkit-font-smoothing:antialiased;padding-bottom:96px}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:8px}
+svg{display:block}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+
+/* ============ TOP BAR ============ */
+.topbar{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
+.brand h1{margin:0;font-family:Lora,Georgia,serif;font-size:1.3rem;font-weight:600;letter-spacing:.2px}
+.brand p{margin:0;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.controls{display:flex;align-items:center;gap:10px}
+.seg{display:flex;background:var(--surface-2);border:1px solid var(--border);border-radius:999px;padding:3px}
+.seg button{padding:7px 14px;border-radius:999px;font-size:.88rem;font-weight:500;color:var(--muted);white-space:nowrap}
+.seg .short{display:none}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--text);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.icon-btn{width:40px;height:40px;border-radius:999px;display:grid;place-items:center;color:var(--muted);border:1px solid transparent}
+.icon-btn:hover{background:var(--surface-2);color:var(--text)}
+.size-group{display:flex;align-items:center;border:1px solid var(--border);border-radius:999px;background:var(--surface-2)}
+.size-group .icon-btn{width:36px;height:36px}
+.size-group span{font-size:.8rem;font-weight:700;color:var(--muted);padding:0 2px}
+
+/* ============ ESSENTIAL QUESTION ============ */
+.eq{margin:22px 0 8px;display:flex;gap:16px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+.eq-text{flex:1 1 520px}
+.eyebrow{font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+.eq-text p{margin:4px 0 0;font-family:Lora,Georgia,serif;font-size:1.25rem;line-height:1.45}
+details.howto{flex:0 1 360px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:10px 14px;font-size:.92rem}
+details.howto summary{cursor:pointer;font-weight:700;list-style:none;display:flex;align-items:center;justify-content:space-between}
+details.howto summary::-webkit-details-marker{display:none}
+details.howto summary::after{content:"+";font-size:1.2rem;color:var(--muted)}
+details.howto[open] summary::after{content:"–"}
+details.howto ol{margin:8px 0 2px;padding-left:20px;color:var(--muted)}
+details.howto li{margin:3px 0}
+
+/* ============ TIMELINE ============ */
+.timeline{position:relative;margin:18px 0 22px;height:96px}
+.tl-line{position:absolute;left:0;right:0;top:40px;height:2px;background:var(--border)}
+.tl-tick{position:absolute;top:47px;font-size:.72rem;color:var(--faint);transform:translateX(-50%)}
+.tl-decl{position:absolute;top:6px;transform:translateX(-6px);font-size:.74rem;color:var(--muted);display:flex;align-items:center;gap:6px;white-space:nowrap}
+.tl-decl i{width:10px;height:10px;transform:rotate(45deg);background:var(--red);display:inline-block}
+.tl-stop{position:absolute;top:31px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;padding:0 4px;text-align:center}
+.tl-dot{width:20px;height:20px;border-radius:50%;background:var(--surface);border:3px solid var(--faint);transition:all .2s}
+.tl-stop:hover .tl-dot{border-color:var(--accent)}
+.tl-stop[aria-current="true"] .tl-dot{background:var(--accent);border-color:var(--accent);box-shadow:0 0 0 6px var(--accent-soft)}
+.tl-lab{font-size:.8rem;line-height:1.2;color:var(--muted);white-space:nowrap}
+.tl-lab b{display:block;color:var(--text);font-size:.86rem}
+.tl-stop[aria-current="true"] .tl-lab b{color:var(--accent)}
+
+/* ============ LAYOUT ============ */
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow)}
+.reader{padding:28px 34px 30px}
+.doc[hidden]{display:none}
+.doc-head{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
+.doc-head h2{margin:4px 0 2px;font-family:Lora,Georgia,serif;font-size:1.85rem;line-height:1.2;font-weight:600}
+.byline{margin:0;color:var(--muted);font-weight:500}
+.read-btn{display:flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;border:1px solid var(--border);font-size:.88rem;font-weight:500;color:var(--muted);white-space:nowrap}
+.read-btn:hover{color:var(--text);background:var(--surface-2)}
+.read-btn.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+
+/* figure / image slot */
+.doc-fig{margin:20px 0 0;border-radius:12px;overflow:hidden;background:var(--surface-2);border:1px solid var(--border);display:grid;grid-template-columns:200px 1fr;min-height:150px}
+.doc-fig .art{display:grid;place-items:center;color:var(--accent);background:var(--accent-soft);padding:14px}
+.doc-fig .art svg{width:120px;height:auto}
+.source{padding:14px 18px;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:.92rem;align-content:center;margin:0}
+.source dt{font-weight:700;color:var(--muted);font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;padding-top:3px}
+.source dd{margin:0}
+
+/* passages */
+.versions{margin-top:24px;display:grid;gap:22px}
+body.mode-both .versions{grid-template-columns:1fr 1fr}
+body.mode-original .version[data-v="modern"],body.mode-modern .version[data-v="original"]{display:none}
+.vlabel{font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin-bottom:6px;display:flex;align-items:center;gap:8px}
+.version[data-v="modern"] .vlabel{color:var(--modern)}
+.passage{font-size:var(--read-size);line-height:1.95;transition:font-size .15s}
+.version[data-v="original"] .passage{font-family:Lora,Georgia,serif}
+.version[data-v="modern"] .passage{color:var(--modern)}
+.passage p{margin:0 0 1.1em}
+body.mode-both .passage{font-size:calc(var(--read-size) * .9)}
+body.tool-key .passage,body.tool-ev .passage{cursor:text}
+body.tool-erase .passage .hl{cursor:pointer}
+body.tool-erase .passage .hl:hover{outline:2px dashed var(--red);outline-offset:1px}
+
+.vocab{border-bottom:2px dotted var(--accent);font-weight:600;cursor:help}
+.vocab:hover{background:var(--accent-soft)}
+.hl{border-radius:3px;padding:1px 0;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.hl.key{background:var(--hl-key);box-shadow:inset 0 -2px 0 var(--hl-key-line)}
+.hl.ev{background:var(--hl-ev);box-shadow:inset 0 -2px 0 var(--hl-ev-line)}
+
+.doc-nav{display:flex;justify-content:space-between;margin-top:18px;padding-top:16px;border-top:1px solid var(--border)}
+.doc-nav button{color:var(--muted);font-weight:500;padding:8px 10px;border-radius:8px}
+.doc-nav button:hover{color:var(--text);background:var(--surface-2)}
+
+/* ============ SIDE PANEL ============ */
+.panel{position:sticky;top:84px;max-height:calc(100vh - 110px);display:flex;flex-direction:column;overflow:hidden}
+.ptabs{display:flex;border-bottom:1px solid var(--border)}
+.ptabs button{flex:1;padding:14px 10px;font-weight:600;font-size:.92rem;color:var(--muted);border-bottom:2px solid transparent}
+.ptabs button[aria-selected="true"]{color:var(--text);border-bottom-color:var(--accent)}
+.badge{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--accent);color:var(--accent-ink);font-size:.72rem;margin-left:6px}
+.pbody{padding:16px 18px;overflow:auto}
+.pbody[hidden]{display:none}
+.qlist{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.qlist li{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:10px;background:var(--surface-2);font-size:.93rem}
+.qlist input{margin-top:4px;width:18px;height:18px;accent-color:var(--accent);flex:none}
+.qlist label{cursor:pointer}
+.qlist .done label{color:var(--faint);text-decoration:line-through}
+.qlist b{color:var(--accent)}
+.hint{font-size:.82rem;color:var(--muted);margin:12px 2px 0}
+.ev-group h4{margin:14px 0 8px;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.ev-group:first-child h4{margin-top:0}
+.ev-item{position:relative;padding:8px 32px 8px 12px;border-left:3px solid var(--hl-ev-line);background:var(--surface-2);border-radius:0 8px 8px 0;margin-bottom:8px;font-size:.9rem}
+.ev-item.key{border-left-color:var(--hl-key-line)}
+.ev-meta{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:3px}
+.chip{font-size:.68rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border-radius:999px;background:var(--surface);border:1px solid var(--border);color:var(--muted)}
+.chip.warn{color:var(--red);border-color:color-mix(in srgb,var(--red) 40%,transparent)}
+.ev-del{position:absolute;top:6px;right:6px;width:24px;height:24px;border-radius:6px;color:var(--faint)}
+.ev-del:hover{background:var(--surface);color:var(--red)}
+.empty{text-align:center;color:var(--muted);padding:22px 6px;font-size:.92rem}
+.pfoot{display:flex;gap:8px;padding:12px 18px;border-top:1px solid var(--border)}
+.pfoot[hidden]{display:none}
+.btn{flex:1;padding:9px 12px;border-radius:10px;border:1px solid var(--border);font-weight:600;font-size:.86rem}
+.btn:hover{background:var(--surface-2)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+
+/* ============ TOOLBAR ============ */
+.toolbar{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:45;display:flex;gap:4px;padding:6px;background:var(--surface);border:1px solid var(--border);border-radius:999px;box-shadow:var(--shadow)}
+.tool{display:flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;font-weight:600;font-size:.9rem;color:var(--muted)}
+.tool:hover{background:var(--surface-2);color:var(--text)}
+.tool[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.swatch{width:14px;height:14px;border-radius:4px}
+.swatch.key{background:var(--hl-key);box-shadow:inset 0 0 0 2px var(--hl-key-line)}
+.swatch.ev{background:var(--hl-ev);box-shadow:inset 0 0 0 2px var(--hl-ev-line)}
+
+/* ============ POPOVERS / TOAST ============ */
+.pop{position:fixed;z-index:60;background:var(--surface);border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow);padding:14px 16px;width:300px;max-width:calc(100vw - 24px)}
+.pop[hidden]{display:none}
+.pop h5{margin:0;font-family:Lora,Georgia,serif;font-size:1.2rem}
+.pop p{margin:6px 0 0;font-size:.95rem}
+.pop .es{font-size:.82rem;color:var(--muted)}
+.pop-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.tagpop{width:auto}
+.tagpop p{margin:0 0 8px;font-size:.85rem;font-weight:600;color:var(--muted)}
+.tagpop .tags{display:flex;gap:6px;flex-wrap:wrap}
+.tagpop button{padding:7px 12px;border-radius:999px;border:1px solid var(--border);font-size:.86rem;font-weight:600}
+.tagpop button:hover{background:var(--accent-soft)}
+.tagpop button.skip{color:var(--muted);font-weight:500}
+.toast{position:fixed;left:50%;bottom:86px;transform:translateX(-50%) translateY(10px);background:var(--text);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:.9rem;opacity:0;pointer-events:none;transition:all .25s;z-index:70}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+#print-sheet{display:none}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width:980px){
+  .layout{grid-template-columns:1fr}
+  .panel{position:static;max-height:none}
+  body.mode-both .versions{grid-template-columns:1fr}
+}
+@media (max-width:680px){
+  .wrap{padding:0 16px}
+  .topbar .wrap{height:auto;padding-top:10px;padding-bottom:10px;flex-wrap:wrap}
+  .controls{width:100%;justify-content:space-between;gap:6px}
+  .seg button{padding:7px 10px;font-size:.82rem}
+  .seg .long{display:none} .seg .short{display:inline}
+  .size-group span{display:none}
+  .size-group .icon-btn{width:34px;height:34px}
+  .timeline{margin-left:22px;margin-right:22px}
+  .tl-lab{white-space:normal;width:60px}
+  .tl-lab b{font-size:.74rem}
+  .tl-decl{font-size:.68rem}
+  .reader{padding:20px 18px}
+  .doc-head{flex-direction:column}
+  .doc-head h2{font-size:1.5rem}
+  .doc-fig{grid-template-columns:1fr}
+  .doc-fig .art{min-height:120px}
+  .tl-lab span{display:none}
+  .tool span.t{display:none}
+  .eq-text p{font-size:1.1rem}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{
+  body{padding:0;background:#fff;color:#000}
+  body > *:not(#print-sheet){display:none!important}
+  #print-sheet{display:block;font-family:Georgia,serif;font-size:12pt}
+  #print-sheet h1{font-size:16pt} #print-sheet h2{font-size:13pt;margin-top:14pt}
+  #print-sheet li{margin:4pt 0}
+}
+</style>
+</head>
+<body class="mode-original tool-select">
+
+<header class="topbar">
+  <div class="wrap">
+    <div class="brand">
+      <h1>And Justice For All</h1>
+      <p>DBQ Analysis Activity</p>
+    </div>
+    <div class="controls">
+      <div class="seg" role="group" aria-label="Text version">
+        <button data-mode="original" aria-pressed="true">Original</button>
+        <button data-mode="both" aria-pressed="false"><span class="long">Side by side</span><span class="short">Both</span></button>
+        <button data-mode="modern" aria-pressed="false">Modern</button>
+      </div>
+      <div class="size-group" role="group" aria-label="Text size">
+        <button class="icon-btn" data-size="-1" aria-label="Smaller text"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14"/></svg></button>
+        <span aria-hidden="true">Aa</span>
+        <button class="icon-btn" data-size="1" aria-label="Larger text"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+      </div>
+      <button class="icon-btn" id="theme-btn" aria-label="Switch light or dark theme">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <section class="eq">
+    <div class="eq-text">
+      <div class="eyebrow">Essential Question</div>
+      <p>How did women, enslaved people, and Native Americans argue that the ideals of the Declaration of Independence were denied to them?</p>
+    </div>
+    <details class="howto">
+      <summary>How to use this page</summary>
+      <ol>
+        <li>Pick a document on the timeline.</li>
+        <li>Read the <b>Original</b> first. Use <b>Modern</b> or <b>Side by side</b> if you get stuck.</li>
+        <li>Tap underlined words for definitions.</li>
+        <li>Highlight <b>Key ideas</b> (yellow) and <b>Evidence</b> (green). Tag evidence with the ideal it shows.</li>
+        <li>Open <b>My Evidence</b> to copy or print your quotes for the worksheet.</li>
+      </ol>
+    </details>
+  </section>
+
+  <!-- TIMELINE: positions are % of 1770–1860 -->
+  <nav class="timeline" aria-label="Documents on a timeline">
+    <div class="tl-line"></div>
+    <div class="tl-decl" style="left:6.9%"><i></i>July 1776 · Declaration of Independence</div>
+    <span class="tl-tick" style="left:33.3%">1800</span>
+    <span class="tl-tick" style="left:55.6%">1820</span>
+    <button class="tl-stop" data-doc="2" style="left:6.7%"><span class="tl-dot"></span><span class="tl-lab"><b>Doc 2 · 1776</b><span>Abigail Adams</span></span></button>
+    <button class="tl-stop" data-doc="3" style="left:73.3%"><span class="tl-dot"></span><span class="tl-lab"><b>Doc 3 · 1836</b><span>Cherokee Nation</span></span></button>
+    <button class="tl-stop" data-doc="1" style="left:91.1%"><span class="tl-dot"></span><span class="tl-lab"><b>Doc 1 · 1852</b><span>Frederick Douglass</span></span></button>
+  </nav>
+
+  <main class="layout">
+    <article class="reader card" id="reader">
+
+      <!-- ===== DOC 1 ===== -->
+      <section class="doc" id="doc-1" data-doc="1">
+        <div class="doc-head">
+          <div>
+            <div class="eyebrow">Document 1 · Speech · 1852</div>
+            <h2>What to the Slave is the Fourth of July?</h2>
+            <p class="byline">Frederick Douglass</p>
+          </div>
+          <button class="read-btn" data-read="1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg><span>Read aloud</span></button>
+        </div>
+        <figure class="doc-fig" data-img="1">
+          <div class="art"></div>
+          <dl class="source">
+            <dt>Type</dt><dd>Speech, given in Rochester, New York</dd>
+            <dt>Date</dt><dd>July 5, 1852</dd>
+            <dt>Audience</dt><dd>Rochester Ladies&rsquo; Anti-Slavery Society</dd>
+            <dt>Background</dt><dd>Douglass escaped slavery in 1838 and became a leading abolitionist. In 1852, slavery was still legal in the South.</dd>
+          </dl>
+        </figure>
+        <div class="versions">
+          <div class="version" data-v="original">
+            <div class="vlabel">Original text</div>
+            <div class="passage" id="p-1-original"><p>&ldquo;&hellip;I have said that the Declaration of Independence is the <span class="vocab" data-term="Ring-bolt" data-def="A heavy metal ring fastened to a ship's deck or a wall to hold a chain. Douglass uses it as a metaphor for the core strength holding the nation together.">ring-bolt</span> to the chain of your nation&rsquo;s destiny; so, indeed, I regard it. The principles contained in that instrument are saving principles. Stand by those principles, be true to them on all occasions, in all places, against all foes, and at whatever cost.&rdquo;</p><p>&ldquo;&hellip;The blessings in which you, this day, rejoice, are not enjoyed in common. The rich inheritance of justice, liberty, prosperity and independence, <span class="vocab" data-term="Bequeathed" data-def="Passed down or given to the next generation, like an inheritance." data-es="heredado (inherited)">bequeathed</span> by your fathers, is shared by you, not by me. The sunlight that brought light and healing to you, has brought stripes and death to me. This Fourth July is yours, not mine. You may rejoice, I must mourn.&rdquo;</p></div>
+          </div>
+          <div class="version" data-v="modern">
+            <div class="vlabel">Modern translation</div>
+            <div class="passage" id="p-1-modern"><p>&ldquo;&hellip;I have stated that the Declaration of Independence is the most important anchor holding your nation&rsquo;s future together; I truly believe that. The ideas in that document are what save us. Stick to those ideas, be loyal to them always, everywhere, against everyone, no matter the cost.&rdquo;</p><p>&ldquo;&hellip;The happiness you celebrate today is not shared by everyone. The rich gift of justice, freedom, success, and independence given to you by your ancestors is for you, not for me. The sunlight that heals you has brought me pain and death. This Fourth of July belongs to you, not me. You may celebrate, but I must mourn.&rdquo;</p></div>
+          </div>
+        </div>
+        <div class="doc-nav"><span></span><button data-go="2">Next: Abigail Adams &rarr;</button></div>
+      </section>
+
+      <!-- ===== DOC 2 ===== -->
+      <section class="doc" id="doc-2" data-doc="2" hidden>
+        <div class="doc-head">
+          <div>
+            <div class="eyebrow">Document 2 · Letter · 1776</div>
+            <h2>Remember the Ladies</h2>
+            <p class="byline">Abigail Adams to John Adams</p>
+          </div>
+          <button class="read-btn" data-read="2"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg><span>Read aloud</span></button>
+        </div>
+        <figure class="doc-fig" data-img="2">
+          <div class="art"></div>
+          <dl class="source">
+            <dt>Type</dt><dd>Private letter, written from Braintree, Massachusetts</dd>
+            <dt>Date</dt><dd>March 31, 1776</dd>
+            <dt>Audience</dt><dd>Her husband, John Adams, a delegate to the Continental Congress</dd>
+            <dt>Background</dt><dd>Written about three months before the Declaration was adopted. Women could not vote, and a married woman&rsquo;s property belonged to her husband.</dd>
+          </dl>
+        </figure>
+        <div class="versions">
+          <div class="version" data-v="original">
+            <div class="vlabel">Original text</div>
+            <div class="passage" id="p-2-original"><p>&ldquo;&hellip;I long to hear that you have declared an independency&mdash;and by the way in the new Code of Laws which I suppose it will be necessary for you to make I desire you would Remember the Ladies, and be more generous and favorable to them than your ancestors.&rdquo;</p><p>&ldquo;Do not put such unlimited power into the hands of the Husbands. Remember all Men would be <span class="vocab" data-term="Tyrants" data-def="Cruel and oppressive rulers who use power unjustly." data-es="tiranos">tyrants</span> if they could. If particular care and attention is not paid to the Ladies we are determined to <span class="vocab" data-term="Foment" data-def="To stir up or start something, usually trouble or rebellion." data-es="fomentar">foment</span> a Rebellion, and will not hold ourselves bound by any Laws in which we have no voice, or Representation.&rdquo;</p></div>
+          </div>
+          <div class="version" data-v="modern">
+            <div class="vlabel">Modern translation</div>
+            <div class="passage" id="p-2-modern"><p>&ldquo;&hellip;I wait eagerly to hear that you have declared independence&mdash;and by the way, in the new laws you will need to write, I ask that you Remember the Ladies. Be more generous and kind to them than your ancestors were.&rdquo;</p><p>&ldquo;Do not give husbands unlimited power. Remember, all men would be tyrants (bullies) if they could. If you do not care for and pay attention to women, we are determined to start a rebellion. We will not obey any laws if we do not have a voice or representation in making them.&rdquo;</p></div>
+          </div>
+        </div>
+        <div class="doc-nav"><button data-go="1">&larr; Frederick Douglass</button><button data-go="3">Next: Cherokee Nation &rarr;</button></div>
+      </section>
+
+      <!-- ===== DOC 3 ===== -->
+      <section class="doc" id="doc-3" data-doc="3" hidden>
+        <div class="doc-head">
+          <div>
+            <div class="eyebrow">Document 3 · Petition · 1836</div>
+            <h2>Cherokee Petition Protesting Removal</h2>
+            <p class="byline">Cherokee Nation, under Principal Chief John Ross</p>
+          </div>
+          <button class="read-btn" data-read="3"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg><span>Read aloud</span></button>
+        </div>
+        <figure class="doc-fig" data-img="3">
+          <div class="art"></div>
+          <dl class="source">
+            <dt>Type</dt><dd>Memorial and Protest (formal petition)</dd>
+            <dt>Date</dt><dd>1836</dd>
+            <dt>Audience</dt><dd>The United States Congress</dd>
+            <dt>Background</dt><dd>Protests the Treaty of New Echota (1835), signed by a small group the Cherokee government never authorized. It led to forced removal on the Trail of Tears (1838&ndash;39).</dd>
+          </dl>
+        </figure>
+        <div class="versions">
+          <div class="version" data-v="original">
+            <div class="vlabel">Original text</div>
+            <div class="passage" id="p-3-original"><p>&ldquo;Little did they anticipate, that when taught to think and feel as the American citizen, and to have with him a common interest, they were to be <span class="vocab" data-term="Despoiled" data-def="Robbed; had valuable possessions taken away by force." data-es="despojados">despoiled</span> by their guardian, to become strangers and wanderers in the land of their fathers, forced to return to the savage life, and to seek a new home in the wilds of the far west, and that without their <span class="vocab" data-term="Consent" data-def="Permission for something to happen, or agreement to do something." data-es="consentimiento">consent</span>.&rdquo;</p></div>
+          </div>
+          <div class="version" data-v="modern">
+            <div class="vlabel">Modern translation</div>
+            <div class="passage" id="p-3-modern"><p>&ldquo;They did not expect that, after being taught to think and live like American citizens and to share interests with them, they would be robbed by their &lsquo;protector&rsquo; (the U.S. government). They did not expect to become homeless strangers in the land where their fathers lived, forced to return to a wild life and seek a new home in the wild west&mdash;all without their permission.&rdquo;</p></div>
+          </div>
+        </div>
+        <div class="doc-nav"><button data-go="2">&larr; Abigail Adams</button><span></span></div>
+      </section>
+    </article>
+
+    <!-- ===== SIDE PANEL ===== -->
+    <aside class="panel card" aria-label="Worksheet helper">
+      <div class="ptabs" role="tablist">
+        <button role="tab" aria-selected="true" data-ptab="q">Questions</button>
+        <button role="tab" aria-selected="false" data-ptab="ev">My Evidence<span class="badge" id="ev-count">0</span></button>
+      </div>
+      <div class="pbody" id="pane-q">
+        <ul class="qlist" id="qlist"></ul>
+        <p class="hint">These match Part 2 of your worksheet. Check each one off as you answer it.</p>
+      </div>
+      <div class="pbody" id="pane-ev" hidden>
+        <div id="ev-list"></div>
+      </div>
+      <div class="pfoot" id="ev-foot" hidden>
+        <button class="btn" id="ev-copy">Copy</button>
+        <button class="btn" id="ev-print">Print</button>
+        <button class="btn" id="ev-clear">Clear all</button>
+      </div>
+    </aside>
+  </main>
+</div>
+
+<!-- ===== HIGHLIGHT TOOLBAR ===== -->
+<div class="toolbar" role="toolbar" aria-label="Highlighter">
+  <button class="tool" data-tool="select" aria-pressed="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l7 17 2.5-7.5L21 11z"/></svg><span class="t">Read</span></button>
+  <button class="tool" data-tool="key" aria-pressed="false"><span class="swatch key"></span><span class="t">Key idea</span></button>
+  <button class="tool" data-tool="ev" aria-pressed="false"><span class="swatch ev"></span><span class="t">Evidence</span></button>
+  <button class="tool" data-tool="erase" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20H8l-5-5 10-10 8 8-6 7"/><path d="M8 11l6 6"/></svg><span class="t">Erase</span></button>
+</div>
+
+<div class="pop" id="vocab-pop" hidden role="dialog" aria-live="polite">
+  <div class="pop-row"><h5 id="vp-term"></h5>
+    <button class="icon-btn" id="vp-say" aria-label="Say the word"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg></button>
+  </div>
+  <p id="vp-def"></p>
+  <p class="es" id="vp-es"></p>
+</div>
+
+<div class="pop tagpop" id="tag-pop" hidden role="dialog">
+  <p>Which ideal does this evidence show?</p>
+  <div class="tags">
+    <button data-tag="Liberty">Liberty</button>
+    <button data-tag="Equality">Equality</button>
+    <button data-tag="Representation">Representation</button>
+    <button data-tag="Consent">Consent</button>
+    <button data-tag="" class="skip">Skip</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+<div id="print-sheet"></div>
+
+<script>
+const DOCS = {
+  1: { name: "Frederick Douglass", year: 1852 },
+  2: { name: "Abigail Adams", year: 1776 },
+  3: { name: "Cherokee Nation", year: 1836 }
+};
+
+const QUESTIONS = {
+  1: [
+    ["Metaphor", "Douglass calls the Declaration the “ring-bolt to the chain of your nation’s destiny.” Does he view its principles as good or bad?"],
+    ["Contrast", "What blessings does the audience rejoice in that Douglass must mourn?"],
+    ["Argument", "Why hasn’t the “rich inheritance of justice” been shared with him?"]
+  ],
+  2: [
+    ["Warning", "What warning does Adams give about “unlimited power”?"],
+    ["Representation", "Which Revolutionary slogan does “no voice, or Representation” echo? Why use it?"],
+    ["Threat", "What will women do if “particular care and attention is not paid to the Ladies”?"]
+  ],
+  3: [
+    ["Betrayal", "How does the petition describe the Cherokee’s treatment by their “guardian”?"],
+    ["Consent", "Was consent given for Cherokee removal? Find the quote."]
+  ]
+};
+
+/* Line icons shown beside each source card */
+const ART = {
+  1: '<svg viewBox="0 0 120 100" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M38 44h44l-6 46H44z"/><path d="M34 44h52"/><path d="M60 44V28"/><circle cx="60" cy="22" r="6"/><path d="M78 16a16 16 0 0 1 0 14M86 10a26 26 0 0 1 0 26M42 16a16 16 0 0 0 0 14M34 10a26 26 0 0 0 0 26"/></svg>',
+  2: '<svg viewBox="0 0 120 100" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="16" y="34" width="70" height="48" rx="4"/><path d="M16 38l35 26 35-26"/><path d="M104 10 70 56"/><path d="M104 10c-12 2-22 12-26 24l-8 22 18-16c10-6 16-18 16-30z"/></svg>',
+  3: '<svg viewBox="0 0 120 100" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M30 16h62v64a8 8 0 0 1-8 8H24"/><path d="M30 16a8 8 0 0 0-16 0v8h16"/><path d="M24 88a8 8 0 0 0 8-8V24"/><path d="M42 32h38M42 42h38M42 52h28"/><circle cx="72" cy="70" r="8"/><path d="M68 77l-3 9 7-4 7 4-3-9"/></svg>'
+};
+
+/* ========== STATE (saved per browser) ========== */
+const KEY = "ajfa-v9";
+let S = { doc: 1, mode: "original", size: 1.18, theme: null, hl: [], done: {}, seq: 1 };
+try { const saved = JSON.parse(localStorage.getItem(KEY) || "null"); if (saved) S = Object.assign(S, saved); } catch (e) {}
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+
+let tool = "select";
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const pristine = {};
+$$(".passage").forEach(p => pristine[p.id] = p.innerHTML);
+
+/* ========== ICONS ========== */
+$$(".doc-fig").forEach(fig => { $(".art", fig).innerHTML = ART[fig.dataset.img]; });
+
+/* ========== THEME ========== */
+function applyTheme() {
+  const t = S.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  document.documentElement.dataset.theme = t;
+}
+$("#theme-btn").onclick = () => { S.theme = document.documentElement.dataset.theme === "dark" ? "light" : "dark"; applyTheme(); save(); };
+
+/* ========== DOCS / MODES / SIZE ========== */
+function showDoc(n) {
+  stopSpeech();
+  S.doc = n; save();
+  $$(".doc").forEach(d => d.hidden = d.dataset.doc != n);
+  $$(".tl-stop").forEach(b => b.setAttribute("aria-current", b.dataset.doc == n));
+  renderQuestions(); hidePops();
+}
+$$(".tl-stop").forEach(b => b.onclick = () => showDoc(+b.dataset.doc));
+$$("[data-go]").forEach(b => b.onclick = () => { showDoc(+b.dataset.go); $("#reader").scrollIntoView({ behavior: "smooth", block: "start" }); });
+
+function setMode(m) {
+  S.mode = m; save(); stopSpeech();
+  document.body.classList.remove("mode-original", "mode-both", "mode-modern");
+  document.body.classList.add("mode-" + m);
+  $$(".seg button").forEach(b => b.setAttribute("aria-pressed", b.dataset.mode === m));
+}
+$$(".seg button").forEach(b => b.onclick = () => setMode(b.dataset.mode));
+
+function applySize() { document.documentElement.style.setProperty("--read-size", S.size + "rem"); }
+$$("[data-size]").forEach(b => b.onclick = () => { S.size = Math.min(2, Math.max(0.9, +(S.size + 0.1 * b.dataset.size).toFixed(2))); applySize(); save(); });
+
+/* ========== TOOLS ========== */
+function setTool(t) {
+  tool = t;
+  document.body.className = document.body.className.replace(/tool-\w+/, "tool-" + t);
+  $$(".tool").forEach(b => b.setAttribute("aria-pressed", b.dataset.tool === t));
+  hidePops();
+}
+$$(".tool").forEach(b => b.onclick = () => setTool(b.dataset.tool));
+
+/* ========== HIGHLIGHTS (stored as text offsets) ========== */
+function textNodes(root) {
+  const out = [], w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  while (w.nextNode()) out.push(w.currentNode);
+  return out;
+}
+function wrap(root, start, end, cls, id) {
+  let pos = 0; const jobs = [];
+  for (const n of textNodes(root)) {
+    const len = n.nodeValue.length, a = Math.max(start, pos), b = Math.min(end, pos + len);
+    if (a < b) jobs.push([n, a - pos, b - pos]);
+    pos += len;
+  }
+  for (const [n, a, b] of jobs) {
+    let node = n;
+    if (a > 0) node = node.splitText(a);
+    if (b - a < node.nodeValue.length) node.splitText(b - a);
+    const span = document.createElement("span");
+    span.className = "hl " + cls; span.dataset.id = id;
+    node.parentNode.insertBefore(span, node); span.appendChild(node);
+  }
+}
+function renderPassage(pid) {
+  const el = document.getElementById(pid);
+  el.innerHTML = pristine[pid];
+  S.hl.filter(h => h.pid === pid).forEach(h => wrap(el, h.start, h.end, h.color, h.id));
+}
+function renderAll() { Object.keys(pristine).forEach(renderPassage); renderEvidence(); }
+
+let pendingTag = null;
+function handleSelection() {
+  if (tool !== "key" && tool !== "ev") return;
+  const sel = getSelection();
+  if (!sel.rangeCount || sel.isCollapsed) return;
+  const range = sel.getRangeAt(0);
+  const pa = (range.startContainer.nodeType === 1 ? range.startContainer : range.startContainer.parentElement).closest(".passage");
+  const pb = (range.endContainer.nodeType === 1 ? range.endContainer : range.endContainer.parentElement).closest(".passage");
+  if (!pa || pa !== pb) { if (pa || pb) toast("Highlight inside one passage at a time."); return; }
+  const pre = document.createRange(); pre.selectNodeContents(pa); pre.setEnd(range.startContainer, range.startOffset);
+  let start = pre.toString().length, end = start + range.toString().length;
+  const full = pa.textContent;
+  while (start < end && /\s/.test(full[start])) start++;
+  while (end > start && /\s/.test(full[end - 1])) end--;
+  if (end - start < 2) return;
+  const rect = range.getBoundingClientRect();
+  sel.removeAllRanges();
+  const [, d, v] = pa.id.split("-");
+  const h = { id: S.seq++, pid: pa.id, doc: +d, version: v, start, end, color: tool, tag: "", text: full.slice(start, end).replace(/\s+/g, " ") };
+  S.hl.push(h); save(); renderPassage(pa.id); renderEvidence();
+  if (tool === "ev") { pendingTag = h.id; placePop($("#tag-pop"), rect); }
+}
+["mouseup", "touchend"].forEach(ev => $("#reader").addEventListener(ev, () => setTimeout(handleSelection, 10)));
+
+$$("#tag-pop button").forEach(b => b.onclick = () => {
+  const h = S.hl.find(x => x.id === pendingTag);
+  if (h) { h.tag = b.dataset.tag; save(); renderEvidence(); if (h.tag) toast("Tagged: " + h.tag); }
+  $("#tag-pop").hidden = true; pendingTag = null;
+});
+
+function removeHl(id) {
+  const h = S.hl.find(x => x.id === id); if (!h) return;
+  S.hl = S.hl.filter(x => x.id !== id); save(); renderPassage(h.pid); renderEvidence();
+}
+
+/* ========== CLICKS IN READER: vocab + eraser ========== */
+$("#reader").addEventListener("click", e => {
+  const hl = e.target.closest(".hl");
+  if (tool === "erase" && hl) { removeHl(+hl.dataset.id); return; }
+  const v = e.target.closest(".vocab");
+  if (v && tool === "select") { openVocab(v); e.stopPropagation(); }
+});
+function openVocab(v) {
+  $("#vp-term").textContent = v.dataset.term;
+  $("#vp-def").textContent = v.dataset.def;
+  $("#vp-es").textContent = v.dataset.es ? "Spanish: " + v.dataset.es : "";
+  $("#vp-say").onclick = () => say(v.dataset.term);
+  placePop($("#vocab-pop"), v.getBoundingClientRect());
+}
+
+/* ========== POPOVER PLACEMENT ========== */
+function placePop(pop, rect) {
+  pop.hidden = false;
+  const pw = pop.offsetWidth, ph = pop.offsetHeight;
+  let left = Math.min(Math.max(12, rect.left + rect.width / 2 - pw / 2), innerWidth - pw - 12);
+  let top = rect.bottom + 10;
+  if (top + ph > innerHeight - 90) top = Math.max(12, rect.top - ph - 10);
+  pop.style.left = left + "px"; pop.style.top = top + "px";
+}
+function hidePops() { $("#vocab-pop").hidden = true; $("#tag-pop").hidden = true; }
+document.addEventListener("click", e => { if (!e.target.closest(".pop") && !e.target.closest(".vocab")) $("#vocab-pop").hidden = true; });
+addEventListener("scroll", () => { $("#vocab-pop").hidden = true; }, { passive: true });
+
+/* ========== SIDE PANEL ========== */
+$$("[data-ptab]").forEach(b => b.onclick = () => {
+  const ev = b.dataset.ptab === "ev";
+  $$("[data-ptab]").forEach(x => x.setAttribute("aria-selected", x === b));
+  $("#pane-q").hidden = ev; $("#pane-ev").hidden = !ev; $("#ev-foot").hidden = !ev || !S.hl.length;
+});
+
+function renderQuestions() {
+  const ul = $("#qlist"); ul.innerHTML = "";
+  QUESTIONS[S.doc].forEach(([tag, q], i) => {
+    const key = S.doc + "-" + i, done = !!S.done[key];
+    const li = document.createElement("li"); if (done) li.className = "done";
+    li.innerHTML = `<input type="checkbox" id="q${key}" ${done ? "checked" : ""}><label for="q${key}"><b>${i + 1}. ${tag}:</b> ${q}</label>`;
+    $("input", li).onchange = ev => { S.done[key] = ev.target.checked; li.classList.toggle("done", ev.target.checked); save(); };
+    ul.appendChild(li);
+  });
+}
+
+function esc(s) { return s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
+function renderEvidence() {
+  const box = $("#ev-list"); box.innerHTML = "";
+  $("#ev-count").textContent = S.hl.length;
+  $("#ev-foot").hidden = $("#pane-ev").hidden || !S.hl.length;
+  if (!S.hl.length) { box.innerHTML = '<div class="empty">No highlights yet.<br>Choose <b>Key idea</b> or <b>Evidence</b> below, then drag across the text.</div>'; return; }
+  [1, 2, 3].forEach(d => {
+    const items = S.hl.filter(h => h.doc === d); if (!items.length) return;
+    const g = document.createElement("div"); g.className = "ev-group";
+    g.innerHTML = `<h4>${DOCS[d].name} · ${DOCS[d].year}</h4>`;
+    items.forEach(h => {
+      const it = document.createElement("div"); it.className = "ev-item " + h.color;
+      it.innerHTML = `<div class="ev-meta"><span class="chip">${h.color === "ev" ? "Evidence" : "Key idea"}</span>${h.tag ? `<span class="chip">${h.tag}</span>` : ""}${h.version === "modern" ? '<span class="chip warn">Modern: quote the original</span>' : ""}</div>&ldquo;${esc(h.text)}&rdquo;<button class="ev-del" aria-label="Delete highlight">&times;</button>`;
+      $(".ev-del", it).onclick = () => removeHl(h.id);
+      g.appendChild(it);
+    });
+    box.appendChild(g);
+  });
+}
+function evidenceText() {
+  return [1, 2, 3].map(d => {
+    const items = S.hl.filter(h => h.doc === d); if (!items.length) return "";
+    return `${DOCS[d].name} (${DOCS[d].year})\n` + items.map(h => `- [${h.color === "ev" ? "Evidence" : "Key idea"}${h.tag ? " · " + h.tag : ""}${h.version === "modern" ? " · modern translation" : ""}] "${h.text}"`).join("\n");
+  }).filter(Boolean).join("\n\n");
+}
+$("#ev-copy").onclick = async () => {
+  const t = evidenceText();
+  try { await navigator.clipboard.writeText(t); toast("Evidence copied"); }
+  catch (e) { const ta = document.createElement("textarea"); ta.value = t; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); toast("Evidence copied"); } catch (x) { toast("Copy not allowed here"); } ta.remove(); }
+};
+$("#ev-print").onclick = () => {
+  const ps = $("#print-sheet");
+  ps.innerHTML = "<h1>And Justice For All: My Evidence</h1><p>Name: ________________________</p>" + [1, 2, 3].map(d => {
+    const items = S.hl.filter(h => h.doc === d); if (!items.length) return "";
+    return `<h2>${DOCS[d].name} (${DOCS[d].year})</h2><ul>` + items.map(h => `<li>${h.color === "ev" ? "Evidence" : "Key idea"}${h.tag ? " (" + h.tag + ")" : ""}: &ldquo;${esc(h.text)}&rdquo;</li>`).join("") + "</ul>";
+  }).join("");
+  print();
+};
+$("#ev-clear").onclick = () => { if (confirm("Clear all highlights?")) { S.hl = []; save(); renderAll(); } };
+
+/* ========== READ ALOUD ========== */
+let speaking = null;
+function stopSpeech() { if ("speechSynthesis" in window) speechSynthesis.cancel(); speaking = null; $$(".read-btn").forEach(b => { b.classList.remove("on"); $("span", b).textContent = "Read aloud"; }); }
+function say(text, onend) {
+  if (!("speechSynthesis" in window)) { toast("Read aloud isn’t supported in this browser"); return; }
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text); u.rate = 0.9; u.onend = u.onerror = onend || null;
+  speechSynthesis.speak(u);
+}
+$$(".read-btn").forEach(b => b.onclick = () => {
+  const d = +b.dataset.read;
+  if (speaking === d) { stopSpeech(); return; }
+  stopSpeech();
+  const v = S.mode === "modern" ? "modern" : "original";
+  speaking = d; b.classList.add("on"); $("span", b).textContent = "Stop";
+  say(document.getElementById(`p-${d}-${v}`).textContent, stopSpeech);
+});
+
+/* ========== TOAST / KEYS ========== */
+let tt;
+function toast(msg) { const t = $("#toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(tt); tt = setTimeout(() => t.classList.remove("show"), 1800); }
+document.addEventListener("keydown", e => {
+  if (e.target.matches("input, textarea")) return;
+  if (e.key === "Escape") { hidePops(); setTool("select"); }
+  if (["1", "2", "3"].includes(e.key)) showDoc(+e.key);
+});
+
+/* ========== INIT ========== */
+applyTheme(); applySize(); setMode(S.mode); renderAll(); showDoc(S.doc);
+</script>
+</body>
+</html>
