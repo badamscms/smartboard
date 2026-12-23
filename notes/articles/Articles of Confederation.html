@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Articles of Confederation</title>
+<meta name="claude:search" content="A full-screen, minimal presentation for an 8th grade civics lecture on the Articles of Confederation (1777–1787). The presenter pages through scenes with arrow keys, reveals points one at a time, runs a live 13-state vote simulator, stress-tests the government, and closes with an exit ticket and timer. Clean off-white or dark ground, black type and one red accent; a modern alternative to a slide deck.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f3f2ee,#0d0e11);--ink:light-dark(#101114,#efefea);--mut:light-dark(#5b5e66,#9a9ca3);
+--line:light-dark(rgba(16,17,20,.14),rgba(239,239,234,.14));--panel:light-dark(#ffffff,#16171b);
+--red:light-dark(#d92a1c,#ff4a3a);--grid:light-dark(rgba(16,17,20,.05),rgba(239,239,234,.05));--soft:light-dark(rgba(217,42,28,.09),rgba(255,74,58,.13))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 Inter,system-ui,sans-serif;overflow:hidden;display:grid;grid-template-rows:auto minmax(0,1fr) auto;
+background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:96px 96px;background-position:-1px -1px}
+h1,h2,h3,.big{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;line-height:1.05;margin:0;letter-spacing:-.02em}
+h1{font-size:clamp(44px,7.2vw,104px)}
+h2{font-size:clamp(32px,4.4vw,60px);max-width:18ch}
+h3{font-size:clamp(20px,1.8vw,26px);font-weight:500;letter-spacing:-.01em}
+p{margin:0}
+em{font-style:italic}
+b{font-weight:600}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+
+/* chrome */
+.top,.bot{display:flex;align-items:center;gap:16px;padding:14px max(4vw,16px);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(6px);position:relative;z-index:2}
+.top{justify-content:space-between;border-bottom:1px solid var(--line)}
+.top .t{font-family:"Space Grotesk";font-weight:500;font-size:15px}
+.top .t span{color:var(--mut)}
+.top .n{font-family:"Space Grotesk";font-size:15px;color:var(--mut);font-variant-numeric:tabular-nums}
+.bot{border-top:1px solid var(--line);flex-wrap:wrap}
+.rail{flex:1;display:flex;gap:4px;min-width:120px}
+.rail button{flex:1;height:44px;border:0;background:none;padding:0;position:relative}
+.rail button::after{content:"";position:absolute;left:0;right:0;top:50%;height:3px;margin-top:-1.5px;background:var(--line);border-radius:2px;transition:background .25s}
+.rail button.done::after{background:var(--ink)}
+.rail button.cur::after{background:var(--red);height:5px;margin-top:-2.5px}
+.ctl{display:flex;gap:8px}
+.btn{min-height:44px;min-width:44px;padding:0 14px;border:1px solid var(--line);background:var(--panel);border-radius:999px;font-size:15px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn:hover{border-color:var(--ink)}
+.btn[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+
+/* deck */
+#deck{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+#deck::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;overflow-y:auto;display:flex;padding:clamp(28px,5vh,64px) max(5vw,16px);position:relative}
+.in{width:100%;max-width:1240px;margin:auto;display:grid;gap:clamp(20px,3.4vh,40px)}
+.ghost{position:absolute;right:max(4vw,16px);bottom:-.12em;font:700 clamp(120px,22vw,320px)/1 "Space Grotesk";color:var(--line);pointer-events:none;letter-spacing:-.05em}
+.lede{font-size:clamp(18px,1.6vw,22px);max-width:60ch;color:var(--mut)}
+.lede b{color:var(--ink)}
+.kick{font-family:"Space Grotesk";font-weight:500;color:var(--red);font-size:16px}
+
+/* reveal */
+[data-r]{transition:opacity .35s,transform .35s}
+body.reveal .slide [data-r]:not(.on){opacity:.07;transform:translateY(10px)}
+
+/* title */
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,4vw,64px);align-items:center}
+.hero .years{font:500 clamp(20px,2vw,28px) "Space Grotesk";color:var(--mut);margin-top:18px}
+.hero .years i{font-style:normal;color:var(--red)}
+#ring{width:100%;max-width:520px;aspect-ratio:1;justify-self:center}
+#ring .rot{transform-origin:200px 200px;animation:spin 120s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* big idea */
+.idea{font:500 clamp(26px,3.4vw,46px)/1.18 "Space Grotesk";letter-spacing:-.015em;max-width:26ch}
+.idea mark{background:none;color:var(--red)}
+.arrow3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--ink)}
+.arrow3 div{padding:16px 18px 0 0;border-right:1px solid var(--line);margin-right:18px}
+.arrow3 div:last-child{border:0}
+.arrow3 .big{font-size:clamp(22px,2.2vw,30px);margin-bottom:6px}
+.arrow3 p{color:var(--mut)}
+
+/* cards */
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,28px)}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,28px)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,2.4vw,34px);display:grid;gap:12px;align-content:start}
+.card p{color:var(--mut)}
+.card .big{font-size:clamp(40px,5vw,72px);color:var(--red)}
+
+/* timeline */
+.tl{display:grid;gap:6px;position:relative}
+.tl .row{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:16px;align-items:center;min-height:48px}
+.tl .lab b{display:block;font-family:"Space Grotesk";font-size:18px}
+.tl .lab span{color:var(--mut);font-size:15px}
+.tl .trk{position:relative;height:48px;border-left:1px solid var(--line);border-right:1px solid var(--line)}
+.tl .trk::before{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:var(--line)}
+.tl .life{position:absolute;top:8px;bottom:8px;background:var(--soft);border-radius:6px}
+.tl .dot{position:absolute;top:50%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:var(--ink)}
+.tl .dot.red{background:var(--red)}
+.tl .span{position:absolute;top:50%;height:6px;margin-top:-3px;border-radius:3px;background:var(--ink)}
+.tl .axis{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:16px}
+.tl .ticks{position:relative;height:22px;font:500 14px "Space Grotesk";color:var(--mut)}
+.tl .ticks span{position:absolute;transform:translateX(-50%)}
+.legend{font-size:15px;color:var(--mut);display:flex;gap:10px;align-items:center}
+.legend i{display:inline-block;width:28px;height:14px;border-radius:4px;background:var(--soft)}
+
+/* branches */
+.br{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:clamp(12px,2vw,24px);align-items:stretch}
+.br .card{min-height:clamp(180px,30vh,300px);align-content:space-between}
+.br .on-b{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.br .on-b p{color:color-mix(in srgb,var(--bg) 70%,var(--ink))}
+.br .off{background:transparent;border:2px dashed var(--line)}
+.br .off .big{color:var(--mut);font-size:clamp(28px,3vw,44px)}
+.br .x{font:700 clamp(56px,7vw,96px)/1 "Space Grotesk";color:var(--red)}
+.br .tag{font-size:15px;opacity:.75}
+
+/* vote */
+.vote{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,3vw,48px);align-items:start}
+.modes{display:flex;gap:8px;flex-wrap:wrap}
+#states{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+#states button{min-height:64px;border:1.5px solid var(--line);background:var(--panel);border-radius:14px;padding:8px 10px;text-align:left;display:grid;align-content:space-between;transition:background .15s,border-color .15s}
+#states button b{font:700 20px "Space Grotesk"}
+#states button span{font-size:13px;color:var(--mut);line-height:1.2}
+#states button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+#states button[aria-pressed=true] span{color:inherit;opacity:.7}
+.meter{display:grid;gap:12px}
+.count{font:700 clamp(64px,9vw,128px)/.9 "Space Grotesk";letter-spacing:-.04em}
+.count small{font-size:.32em;color:var(--mut);font-weight:500;letter-spacing:0}
+.bar{position:relative;height:18px;background:var(--line);border-radius:9px}
+.bar .fill{position:absolute;inset:0 auto 0 0;background:var(--ink);border-radius:9px;transition:width .25s}
+.bar .need{position:absolute;top:-8px;bottom:-8px;width:3px;margin-left:-1.5px;background:var(--red);border-radius:2px;transition:left .25s}
+#verdict{font:700 clamp(24px,2.6vw,34px)/1.1 "Space Grotesk"}
+#verdict.pass{color:var(--ink)}#verdict.fail{color:var(--red)}
+#why{color:var(--mut)}
+
+/* powers */
+.pw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:2px solid var(--ink)}
+.pw .h{padding:14px 0;font:700 clamp(18px,1.6vw,22px) "Space Grotesk";border-bottom:1px solid var(--line)}
+.pw .h.no{color:var(--red)}
+.pw .c{padding:14px 24px 14px 0;border-bottom:1px solid var(--line)}
+.pw .c.no{padding-left:24px;border-left:1px solid var(--line)}
+.pw .c.no b{color:var(--red)}
+.pw .h.no{padding-left:24px;border-left:1px solid var(--line)}
+.test{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vw,24px)}
+.test button{border:1.5px solid var(--line);background:var(--panel);border-radius:20px;padding:clamp(18px,2vw,28px);text-align:left;display:grid;gap:10px;align-content:start;min-height:180px}
+.test .q{font:700 clamp(22px,2.2vw,30px)/1.1 "Space Grotesk"}
+.test .a{color:var(--mut)}
+.test .v{font:700 16px "Space Grotesk";color:var(--mut)}
+.test button[aria-pressed=true]{border-color:var(--red);background:var(--soft)}
+.test button[aria-pressed=true] .v{color:var(--red)}
+.test button:not([aria-pressed=true]) .a{visibility:hidden}
+
+/* chain */
+.chain{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;position:relative}
+.chain>div{padding:28px 18px 0 0;position:relative;border-top:2px solid var(--ink)}
+.chain>div::before{content:"";position:absolute;top:-9px;left:0;width:16px;height:16px;border-radius:50%;background:var(--bg);border:2px solid var(--ink)}
+.chain>div.hot{border-top-color:var(--red)}
+.chain>div.hot::before{background:var(--red);border-color:var(--red)}
+.chain h3{margin-bottom:6px}
+.chain p{color:var(--mut);font-size:16px}
+.alarm{border-left:4px solid var(--red);padding:6px 0 6px 20px;font:500 clamp(22px,2.6vw,34px)/1.2 "Space Grotesk";max-width:34ch}
+
+/* exit */
+.exit{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(20px,3vw,48px);align-items:start}
+.prompt{border-top:2px solid var(--ink);padding-top:16px;display:grid;gap:10px}
+.prompt + .prompt{margin-top:clamp(18px,3vh,36px)}
+.prompt p.q{font:500 clamp(21px,2.1vw,28px)/1.3 "Space Grotesk"}
+.timer{background:var(--ink);color:var(--bg);border-radius:24px;padding:clamp(20px,2.4vw,32px);display:grid;gap:14px}
+#clock{font:700 clamp(64px,8vw,112px)/1 "Space Grotesk";font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+#clock.zero{color:var(--red)}
+.timer .btn{background:transparent;color:var(--bg);border-color:color-mix(in srgb,var(--bg) 35%,transparent)}
+.timer .btn:hover{border-color:var(--bg)}
+.timer .row{display:flex;gap:8px;flex-wrap:wrap}
+
+.keys{font-size:14px;color:var(--mut)}
+.keys kbd{font:500 13px "Space Grotesk";border:1px solid var(--line);border-radius:6px;padding:1px 6px;background:var(--panel)}
+
+
+.fig{margin:0;display:grid;gap:10px;align-content:start}
+.fig figcaption{font-size:14px;color:var(--mut);max-width:60ch}
+.map{width:100%;height:auto;display:block}
+.map path{stroke:var(--bg);stroke-width:.8;stroke-linejoin:round}
+.map .s13{fill:var(--ink)}.map .nw{fill:var(--red)}.map .ex{fill:color-mix(in srgb,var(--ink) 32%,var(--bg))}
+.map .o,.map .fl,.map .e{fill:color-mix(in srgb,var(--ink) 9%,var(--bg))}
+.map .w{fill:color-mix(in srgb,var(--red) 26%,var(--bg))}
+.map text{font-family:"Space Grotesk",Inter,sans-serif;font-size:19px;font-weight:700}
+.map .lw{fill:#fff}.map .lb{fill:var(--bg)}.map .li{fill:var(--ink)}.map .lm{fill:var(--mut);font-weight:500}
+.map path.arr{fill:none;stroke:var(--red);stroke-width:5;stroke-linecap:round}.map path.ahd{fill:var(--red);stroke:none}
+.map{max-height:54vh}
+.map .lr{fill:var(--mut);font-weight:500;font-size:16px}.map .lred{fill:var(--red)}
+.nwg{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,3vw,48px);align-items:start}
+#twp{width:100%;max-width:420px;height:auto;display:block}
+#twp rect{fill:var(--panel);stroke:var(--line)}
+#twp rect.sc{fill:var(--red);stroke:var(--red)}
+#twp text{font:500 15px "Space Grotesk",Inter,sans-serif;fill:var(--mut)}
+#twp text.sc{fill:#fff;font-weight:700}
+#twp .edge{font-size:14px;fill:var(--mut)}
+.shg{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,3vw,48px);align-items:start}
+.chain.v{grid-template-columns:minmax(0,1fr)}
+.chain.v>div{border-top:0;border-left:2px solid var(--ink);padding:0 0 20px 24px}
+.chain.v>div.hot{border-left-color:var(--red)}
+.chain.v>div::before{top:2px;left:-9px}
+@media(min-width:901px){.nwg .map,#twp{height:44vh;width:auto;max-width:100%}.shg .map{max-height:48vh}}
+@media(max-width:900px){.nwg,.shg{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){
+ .hero,.vote,.exit{grid-template-columns:minmax(0,1fr)}
+ #ring{max-width:300px;order:-1}
+ .br{grid-template-columns:minmax(0,1fr)}
+ .br .card{min-height:0}
+ .three,.test{grid-template-columns:minmax(0,1fr)}
+ .test button{min-height:0}
+ .chain{grid-template-columns:minmax(0,1fr)}
+ .chain>div{border-top:0;border-left:2px solid var(--ink);padding:0 0 22px 24px}
+ .chain>div.hot{border-left-color:var(--red)}
+ .chain>div::before{top:2px;left:-9px}
+ .tl .row,.tl .axis{grid-template-columns:minmax(0,9em) minmax(0,1fr)}
+ .ghost{display:none}
+}
+@media(max-width:620px){
+ body{font-size:16px}
+ .two,.arrow3{grid-template-columns:minmax(0,1fr)}
+ .arrow3 div{border-right:0;border-bottom:1px solid var(--line);margin:0;padding:14px 0}
+ #states{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .pw{grid-template-columns:minmax(0,1fr)}
+ .pw .h.no,.pw .c.no{padding-left:0;border-left:0}
+ .pw .h.no{order:0}
+ .tl .row,.tl .axis{grid-template-columns:minmax(0,1fr)}
+ .tl .axis>span:first-child{display:none}
+ .tl .row{gap:2px}
+ .top .t span,.keys{display:none}
+}
+@media(prefers-reduced-motion:reduce){#ring .rot{animation:none}[data-r],.bar .fill,.bar .need{transition:none}#deck{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="t">The Articles of Confederation <span>· 8th grade civics</span></div>
+ <div class="n" id="num">1 / 14</div>
+</header>
+
+<main id="deck" tabindex="-1">
+
+<!-- 1 title -->
+<section class="slide" data-name="Title">
+ <div class="in hero">
+  <div>
+   <p class="kick">Unit lecture · Civics</p>
+   <h1 style="margin-top:14px">The Articles of Confederation</h1>
+   <p class="years">1777 <i>→</i> 1787</p>
+   <p class="lede" style="margin-top:28px">Thirteen states, one loose union, and a national government built to be weak on purpose.</p>
+  </div>
+  <svg id="ring" viewBox="0 0 400 400" role="img" aria-label="Thirteen states arranged in a ring around a faint center labeled Congress"></svg>
+ </div>
+</section>
+
+<!-- 2 big idea -->
+<section class="slide" data-name="Big idea">
+ <div class="in">
+  <p class="kick">The big idea</p>
+  <p class="idea" data-r>After breaking free from a powerful king, Americans created an <mark>intentionally weak</mark> central government that gave most power to the individual states.</p>
+  <div class="arrow3">
+   <div data-r><p class="big">Worked</p><p>Well enough to win the Revolutionary War.</p></div>
+   <div data-r><p class="big">Struggled</p><p>To govern a growing nation.</p></div>
+   <div data-r><p class="big" style="color:var(--red)">Led to</p><p>The Constitutional Convention of 1787.</p></div>
+  </div>
+ </div>
+
+</section>
+
+<!-- 3 why -->
+<section class="slide" data-name="Why">
+ <div class="in">
+  <p class="kick">Why did Americans create the Articles?</p>
+  <h2>They had just fought a government that was too strong.</h2>
+  <div class="two">
+   <div class="card" data-r>
+    <h3>Fear of tyranny</h3>
+    <p>Having just fought King George III and Parliament, patriots worried a strong national government would <b>abuse power</b> or <b>strip away rights</b>.</p>
+   </div>
+   <div class="card" data-r>
+    <h3>State loyalties first</h3>
+    <p>Most Americans thought of themselves as citizens of their home state — Virginia, Massachusetts, or <b>New Jersey</b> — before thinking of themselves as citizens of a single nation.</p>
+   </div>
+  </div>
+ </div>
+
+</section>
+
+<!-- 4 timeline -->
+<section class="slide" data-name="Timeline">
+ <div class="in">
+  <p class="kick">Timeline to remember</p>
+  <h2>Drafted 1777. Ratified 1781. Replaced 1789.</h2>
+  <div class="tl" id="tl"></div>
+  <p class="legend"><i></i> Articles in force, 1781–1789</p>
+ </div>
+</section>
+
+<!-- 5 structure -->
+<section class="slide" data-name="Structure">
+ <div class="in">
+  <p class="kick">How the government was structured</p>
+  <h2>One branch. Everything else was missing.</h2>
+  <div class="br">
+   <div class="card on-b" data-r>
+    <span class="tag">Legislative</span>
+    <div><h3 class="big" style="font-size:clamp(28px,3vw,44px);color:inherit">Confederation Congress</h3>
+    <p style="margin-top:10px">A single-house legislature that held almost all national authority.</p></div>
+   </div>
+   <div class="card off" data-r>
+    <span class="tag">Executive</span>
+    <span class="x">×</span>
+    <div><p class="big">No president</p><p>No separate executive branch.</p></div>
+   </div>
+   <div class="card off" data-r>
+    <span class="tag">Judicial</span>
+    <span class="x">×</span>
+    <div><p class="big">No national courts</p><p>No judicial branch.</p></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 6 vote sim -->
+<section class="slide" data-name="Vote">
+ <div class="in">
+  <p class="kick">One state, one vote</p>
+  <h2>Can Congress get anything done?</h2>
+  <div class="vote">
+   <div style="display:grid;gap:14px">
+    <div class="modes" role="group" aria-label="What is Congress voting on">
+     <button class="btn" id="m-law" aria-pressed="true">Pass a major law · 9 needed</button>
+     <button class="btn" id="m-amend" aria-pressed="false">Amend the Articles · 13 needed</button>
+    </div>
+    <div id="states" role="group" aria-label="States, tap to vote yes"></div>
+    <div class="modes">
+     <button class="btn" id="v-all">All yes</button>
+     <button class="btn" id="v-rand">Random vote</button>
+     <button class="btn" id="v-clr">Clear</button>
+    </div>
+   </div>
+   <div class="meter">
+    <p class="count"><span id="yes">0</span><small> of 13 yes</small></p>
+    <div class="bar"><div class="fill" id="fill"></div><div class="need" id="need"></div></div>
+    <p id="verdict"></p>
+    <p id="why"></p>
+    <p class="keys" style="margin-top:6px">Every state counted the same, regardless of population size. Tap states to vote.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 7 sovereignty -->
+<section class="slide" data-name="States">
+ <div class="in">
+  <p class="kick">State sovereignty</p>
+  <h2>The states kept most of the power.</h2>
+  <div class="three">
+   <div class="card" data-r><p class="big">$</p><h3>Printed their own money</h3><p>Thirteen states, thirteen kinds of paper currency.</p></div>
+   <div class="card" data-r><p class="big">%</p><h3>Taxed their own residents</h3><p>The states, not Congress, collected taxes from the people.</p></div>
+   <div class="card" data-r><p class="big">⇄</p><h3>Regulated trade</h3><p>Each state controlled trade within its own borders.</p></div>
+  </div>
+ </div>
+</section>
+
+<!-- 8 powers -->
+<section class="slide" data-name="Powers">
+ <div class="in">
+  <p class="kick">Powers vs. weaknesses</p>
+  <h2>A strong list on paper. A weak one in practice.</h2>
+  <div class="pw" id="pw"></div>
+ </div>
+</section>
+
+<!-- 9 stress test -->
+<section class="slide" data-name="Stress test">
+ <div class="in">
+  <p class="kick">Stress test</p>
+  <h2>Can the government function?</h2>
+  <p class="lede">Tap each question to test the Articles.</p>
+  <div class="test" id="test"></div>
+ </div>
+</section>
+
+<!-- 10 successes -->
+<section class="slide" data-name="Successes">
+ <div class="in">
+  <p class="kick">Major successes</p>
+  <h2>Weak — but not a failure at everything.</h2>
+  <div class="three">
+   <div class="card" data-r><p class="big">1783</p><h3>Treaty of Paris</h3><p>Congress coordinated the final stages of the Revolutionary War. The treaty recognized American independence and expanded U.S. territory to the <b>Mississippi River</b>.</p></div>
+   <div class="card" data-r><p class="big">1785</p><h3>Land Ordinance</h3><p>Surveyed and divided western land into <b>townships</b>, setting aside land for public schools.</p></div>
+   <div class="card" data-r><p class="big">1787</p><h3>Northwest Ordinance</h3><p>Created a clear path for territories to become <b>equal states</b> and banned slavery in the Northwest Territory.</p></div>
+  </div>
+ </div>
+</section>
+
+<!-- northwest -->
+<section class="slide" data-name="Northwest">
+ <div class="in">
+  <p class="kick">West to the Mississippi</p>
+  <h2>New land, new schools, new states.</h2>
+  <div class="nwg">
+   <figure class="fig" data-r><svg class="map" viewBox="0 0 640 470" role="img" aria-label="Map of the United States after 1783: the 13 states along the Atlantic, the Northwest Territory north of the Ohio River, and other land reaching west to the Mississippi River"><path class="ex" d="M160.4,455.8L160.4,455.8L160.4,455.8ZM173.1,345.4L222.3,349.4L227.5,399.0L232.5,413.5L229.1,416.3L227.1,423.1L228.5,430.7L226.9,438.4L228.7,442.9L176.7,439.3L175.7,442.3L180.0,447.2L180.3,452.8L176.9,456.2L171.9,456.2L167.9,445.9L164.5,454.2L159.4,452.6L161.1,416.9L174.8,347.9Z"/><path class="fl" d="M254.6,470L247.4,464.9L242.5,464.8L240.7,469.4L236.8,468.9L235.2,470L220,470L220,470L220.0,468.3L209.1,459.6L195.0,454.9L176.9,456.2L180.3,452.8L180.0,447.2L175.7,442.3L176.7,439.3L228.7,442.9L228.7,442.9L231.1,449.8L284.4,455.2L287.9,460L289.9,449.3L300.1,452.2L302.9,470L254.6,470Z"/><path class="s13" d="M222.3,349.4L246.8,350.6L269.9,351.3L265.3,358.5L274.0,363.6L279.8,376.2L291.9,388.2L295.1,395.3L300.0,398.5L301.4,407.6L304.0,409.1L307.1,419.5L311.6,421.4L306.6,428.6L303.3,440.6L301.1,442.3L300.1,452.2L289.9,449.3L287.9,460L284.4,455.2L231.1,449.8L228.7,442.9L226.9,438.4L228.5,430.7L227.1,423.1L229.1,416.3L232.5,413.5L227.5,399.0Z"/><path class="nw" d="M198.8,191.1L203.9,193.5L211.0,190.9L245.9,193.1L245.8,194.6L242.4,254.7L242.2,261.9L230.5,263.2L230.9,267.1L223.0,272.8L220.9,278.5L214.7,277.3L210.1,280.0L205.0,278.2L198.5,282.5L190.2,277.4L182.1,280.8L181.0,278.3L193.6,259.8L191.8,249.7L194.2,245.7Z"/><path class="o" d="M0,201.1L58.3,213.3L65.2,218.6L60.1,224.6L63.6,232.6L67.3,235.5L59.2,284.1L0,272.5L0,201.1Z"/><path class="s13" d="M522.9,126.3L522.9,126.3L522.9,126.3ZM520.8,127.4L520.8,127.4L520.8,127.4ZM519.8,123.2L519.8,123.2L519.8,123.2ZM515.0,126.3L515.0,126.3L515.0,126.3ZM514.9,135.3L514.9,135.3L514.9,135.3ZM513.6,129.4L513.6,129.4L513.6,129.4ZM512.8,126.2L512.8,126.2L512.8,126.2ZM486.9,157.1L481.3,150.1L481.1,145.7L475.3,105.6L479.2,107.0L480.7,100.1L487.3,90.6L487.0,80.3L489.5,71.5L499.7,52.3L502.7,52.6L505.6,58.2L515.6,52.7L523.5,58.5L527.6,90.8L533.6,91.7L534.0,99.3L539.8,101.3L543.8,108.9L538.8,112.1L535.0,118.7L531.8,116.8L527.8,122.4L520.3,125.1L519.6,131.0L515.0,124.5L514.8,120.1L509.6,134.5L498.1,139.0L491.6,145.4Z"/><path class="s13" d="M498.4,196.7L498.4,196.7L498.4,196.7ZM488.7,196.7L492.3,193.3L495.3,196.2ZM444.1,168.2L457.8,167.5L477.7,166.4L485.4,161.6L489.6,166.1L483.5,172.6L490.3,179.4L492.6,185.5L497.7,187.4L501.9,184.7L503.5,187.2L491.3,192.0L491.4,188.0L483.4,193.9L481.7,189.9L481.1,189.1L477.7,182.3L470.5,183.2L441.4,184.6Z"/><path class="o" d="M100.9,0L102.0,0.6L102.7,14.0L114.7,18.6L114.9,21.3L122.1,19.7L127.7,20.6L134.5,25.7L135.9,31.3L138.0,28.4L146.0,33.2L147.8,37.1L152.9,36.8L159.0,33.7L160.6,37.4L170.4,38.2L174.1,41.6L178.8,41.9L172.2,45.0L163.0,47.0L152.9,53.0L146.5,58.7L135.8,65.2L136.8,67.3L132.2,67.7L130.3,81.3L123.0,84.6L119.2,91.5L122.6,95.2L120.3,98.4L117.8,110.4L121.5,115.7L130.9,122.4L131.3,125.6L138.0,131.1L140.2,135.3L140.2,143.2L52.9,129.8L60.4,88.5L55.2,80.3L61.3,73.6L62.4,64.4L60.7,56.1L63.9,34.2L61.9,21.1L64.9,8.6L64.3,0.9L64.3,0.9L95.8,6.7L97.0,0L100.9,0Z"/><path class="s13" d="M408.5,242.8L409.3,241.5L410.8,238.7L422.7,229.9L416.4,224.2L413.5,217.9L414.4,211.3L421.6,202.0L435.9,209.5L433.9,216.7L433.5,217.4L430.4,221.3L435.7,224.0L434.4,238.3L430.6,246.2L419.9,258.3L421.1,253.1L409.1,246.7L408.6,243.4Z"/><path class="s13" d="M409.5,328.6L409.5,328.6L409.5,328.6ZM405.0,349.0L405.0,349.0L405.0,349.0ZM297.9,315.1L323.6,316.4L406.3,314.5L403.0,315.6L405.5,321.7L391.7,329.4L408.0,328.2L409.0,337.0L402.3,343.1L385.4,339.4L396.2,344.9L390.9,353.0L397.0,349.6L400.0,352.3L395.5,360.6L392.7,358.3L386.0,359.3L376.1,365.2L371.0,371.3L368.6,378.6L357.4,378.8L335.4,356.8L313.9,356.4L309.3,348.7L285.6,347.1L269.9,351.3L246.8,350.6L247.7,345.1L252.9,343.6L257.8,337.7L263.2,337.8L272.7,333.4L279.7,326.8L280.0,329.0L287.6,324.8L291.1,325.6Z"/><path class="o" d="M59.9,0L64.3,0.9L64.9,8.6L61.9,21.1L63.9,34.2L60.7,56.1L62.4,64.4L61.3,73.6L0,59.5L0,0Z"/><path class="o" d="M0,272.5L59.2,284.1L57.3,295.5L56.7,321.5L49.2,361.6L42.3,358.0L36.3,351.9L24.3,352.8L18.3,351.7L14.4,354.3L4.3,346.4L0,349.5L0,272.5Z"/><path class="s13" d="M320.2,190.2L333.2,183.5L333.3,189.8L409.2,187.7L413.7,191.2L414.6,196.6L421.6,202.0L414.4,211.3L413.5,217.9L416.4,224.2L422.7,229.9L410.8,238.7L404.3,240.9L338.5,242.6L319.9,242.6L320.0,221.3Z"/><path class="o" d="M0,59.5L61.3,73.6L55.2,80.3L60.4,88.5L52.9,129.8L46.6,147.4L48.8,152.9L45.4,148.4L35.9,141.6L26.9,139.8L23.5,141.6L16.6,134.6L0,130.6L0,59.5Z"/><path class="o" d="M0,349.5L4.3,346.4L14.4,354.3L18.3,351.7L24.3,352.8L36.3,351.9L42.3,358.0L49.2,361.6L57.4,365.0L57.4,365.0L55.5,377.3L51.8,401.0L54.4,410.7L59.0,421.2L57.3,429.4L51.4,440.2L51.7,446.6L46.4,451.7L47.7,454.9L41.5,455.0L27.4,459.2L30.6,450.6L23.9,451.9L24.9,460.4L28.3,460.4L13.2,469.0L10.0,470L0,470Z"/><path class="s13" d="M441.4,184.6L470.5,183.2L470.9,199.2L453.0,202.5L440.2,209.5L441.6,202.1Z"/><path class="o" d="M52.6,198.6L72.9,202.3L123.0,208.6L127.8,214.7L125.5,222.5L126.7,229.7L136.9,242.7L137.1,249.8L146.7,252.7L140.8,263.9L140.7,266.9L154.7,280.6L155.7,287.6L153.6,290.0L157.1,297.2L160.1,297.7L158.8,305.0L153.6,308.4L152.3,308.3L151.3,308.1L150.8,313.3L146.5,319.2L134.5,318.0L140.7,312.3L140.0,306.9L57.3,295.5L59.2,284.1L67.3,235.5L63.6,232.6L60.1,224.6L65.2,218.6L58.3,213.3L54.1,205.2Z"/><path class="s13" d="M282.0,272.1L286.9,271.6L289.0,263.6L292.6,258.3L295.0,262.0L297.6,254.9L302.8,249.8L307.4,250.1L314.3,242.8L318.5,228.7L317.4,222.8L320.0,221.3L319.9,242.6L338.5,242.6L338.4,254.6L351.0,244.8L356.6,247.2L361.6,242.9L366.9,246.0L370.1,251.4L368.2,255.9L358.8,248.3L357.9,255.3L349.6,264.8L347.3,262.8L341.7,273.0L335.5,268.9L334.8,272.6L323.7,289.7L323.7,294.0L306.5,300.2L304.0,297.8L298.1,300.9L293.6,297.1L292.9,293L287.0,289.7L281.0,278.7Z"/><path class="nw" d="M127.8,214.7L129.4,209.7L133.9,208.6L138.0,199.2L135.6,195.6L137.3,191.6L149.9,189.1L153.2,184.3L154.4,177.3L150.9,174.6L147.2,167.3L195.6,172.6L194.6,176.9L198.8,191.1L194.2,245.7L191.8,249.7L193.6,259.8L181.0,278.3L182.1,280.8L180.4,288.2L173.0,289.5L172.6,296.8L164.6,292.5L160.1,297.7L157.1,297.2L153.6,290.0L155.7,287.6L154.7,280.6L140.7,266.9L140.8,263.9L146.7,252.7L137.1,249.8L136.9,242.7L126.7,229.7L125.5,222.5Z"/><path class="o" d="M57.3,295.5L140.0,306.9L140.7,312.3L134.5,318.0L146.5,319.2L147.7,322.0L141.6,325.2L143.4,327.4L136.9,331.7L138.1,338.5L133.1,341.3L128.7,345.3L126.7,353.9L123.0,354.8L119.9,361.3L115.4,363.5L116.8,367.6L111.5,372.3L113.4,374.6L111.2,385.4L55.5,377.3L57.4,365.0L57.4,365.0L49.2,361.6L56.7,321.5Z"/><path class="s13" d="M408.5,242.8L408.6,243.4L408.5,242.8ZM404.3,240.9L410.8,238.7L409.3,241.5L408.1,246.8L411.9,255.8L417.8,261.6L419.0,269.7L407.4,270.1Z"/><path class="o" d="M381.2,260.1L382.7,263.4L381.2,260.1Z"/><path class="o" d="M52.9,129.8L140.2,143.2L142.2,149.3L139.9,151.8L140.8,161.1L146.4,164.2L147.2,167.3L150.9,174.6L154.4,177.3L153.2,184.3L149.9,189.1L137.3,191.6L135.6,195.6L138.0,199.2L133.9,208.6L129.4,209.7L127.8,214.7L123.0,208.6L72.9,202.3L52.6,198.6L53.3,178.0L50.8,175.9L52.4,169.8L49.8,163.6L48.8,152.9L46.6,147.4Z"/><path class="ex" d="M160.1,297.7L164.6,292.5L172.6,296.8L173.0,289.5L180.4,288.2L182.1,280.8L190.2,277.4L198.5,282.5L205.0,278.2L210.1,280.0L214.7,277.3L220.9,278.5L223.0,272.8L230.9,267.1L230.5,263.2L242.2,261.9L242.4,254.7L249.2,254.8L253.0,262.1L262.7,266.7L269.1,267.6L276.8,264.2L282.0,272.1L281.0,278.7L287.0,289.7L292.9,293L285.6,299.1L278.7,302.4L270.8,310.8L260.6,313.7L226.9,311.7L206.5,309.4L182.9,308.0L179.0,306.6L178.9,310.8L153.6,308.4L158.8,305.0ZM152.3,308.3L151.3,308.1L152.3,308.3Z"/><path class="s13" d="M402.4,282.1L401.5,282.1L402.4,282.1ZM400.4,278.2L400.4,278.2L400.4,278.2ZM394.3,263.4L394.3,263.4L394.3,263.4ZM338.5,242.6L404.3,240.9L407.4,270.1L419.0,269.7L416.1,279.7L408.4,281.9L404.3,282.8L404.8,276.0L399.0,275.5L395.7,269.8L401.2,267.9L394.6,261.6L397.6,250.6L393.1,253.6L392.3,268.9L394.1,277.6L387.5,276.1L383.3,271.4L379.9,273.5L381.2,267.0L382.7,263.4L381.2,260.1L373.8,256.0L370.1,251.4L366.9,246.0L361.6,242.9L356.6,247.2L351.0,244.8L338.4,254.6Z"/><path class="nw" d="M253.5,97.8L253.5,97.8L253.5,97.8ZM241.3,99.1L241.3,99.1L241.3,99.1ZM239.2,97.8L239.2,97.8L239.2,97.8ZM237.2,103.1L237.2,103.1L237.2,103.1ZM236.2,99.8L236.2,99.8L236.2,99.8ZM232.8,106.5L232.8,106.5L232.8,106.5ZM229.4,113.3L229.4,113.3L229.4,113.3ZM227.7,116.2L227.7,116.2L227.7,116.2ZM219.9,101.5L219.9,101.5L219.9,101.5ZM211.0,190.9L214.8,188.1L221.8,175.8L223.2,162.5L219.1,147.2L221.1,144.3L220.2,138.2L224.8,131.6L225.5,123.5L228.8,119.3L233.3,118.0L236.8,112.7L236.5,122.5L240.1,118.9L241.0,111.0L248.5,108.6L245.5,104.1L251.4,99.4L260.3,103.5L262.8,107.0L271.8,110.5L275.2,118.4L272.4,120.2L274.9,125.6L273.6,134.3L269.2,140.7L265.0,142.1L262.6,147.6L267.1,151.5L274.5,142.9L280.4,140.8L284.8,146.0L286.4,160.7L287.9,165.8L286.0,175.0L280.9,174.4L276.5,181.5L274.1,188.6L269.3,194.8L245.8,194.6L245.9,193.1ZM183.6,45.2L193.5,40L193.1,42.9L185.5,46.5ZM161.8,73.7L172.5,69.0L178.2,69.1L199.5,56.6L206.8,58.6L198.2,62.5L194.3,67.5L193.6,72.5L197.4,68.8L206.3,71.8L210.2,79.4L223.0,81.9L230.6,77.5L241.1,78.0L249.8,76.4L248.2,83.0L255.0,85.0L261.1,82.5L263.1,92.8L266.3,95.4L271.1,93.3L271.2,97.5L262.3,95.6L258.0,96.4L253.6,93.4L250.6,97.5L247.8,94.1L239.8,91.6L237.2,94.5L228.5,94.0L225.5,97.8L219.5,100.3L222.9,96.2L215.0,95.9L204.2,112.5L200.5,106.4L200.5,106.4L202.3,98.8L196.8,94.9L197.6,92.5L186.7,89.3L182.0,86.0L166.0,79.6L162.8,74.5L162.8,74.5Z"/><path class="ex" d="M156.8,455.9L156.8,455.9L156.8,455.9ZM151.5,454.8L151.5,454.8L151.5,454.8ZM147.1,455.0L147.1,455.0L147.1,455.0ZM143.7,454.1L143.7,454.1L143.7,454.1ZM111.2,385.4L113.4,374.6L111.5,372.3L116.8,367.6L115.4,363.5L119.9,361.3L123.0,354.8L126.7,353.9L128.7,345.3L133.1,341.3L173.1,345.4L174.8,347.9L161.1,416.9L159.4,452.6L149.4,451.1L136.2,454.7L130.8,442.8L133.7,435.1L96.1,430.7L99.9,418.8L114.3,401.4L110.7,397.8L112.7,388.3Z"/><path class="s13" d="M469.1,113.0L470.6,107.5L475.3,105.6L481.1,145.7L481.3,150.1L486.9,157.1L485.4,161.6L477.7,166.4L457.8,167.5L457.5,147.8L462.3,135.3L461.8,129.9L469.0,125.0L467.6,119.4Z"/><path class="s13" d="M468.0,201.0L468.0,201.0L468.0,201.0ZM466.4,204.8L466.4,204.8L466.4,204.8ZM465.0,202.9L465.0,202.9L465.0,202.9ZM433.5,217.4L430.4,221.3L433.5,217.4ZM390.0,144.9L390.0,144.9L390.0,144.9ZM388.6,144.6L388.6,144.6L388.6,144.6ZM333.2,183.5L343.7,176.8L348.7,171.4L344.9,160.3L354.7,157.6L367.8,158.5L370.9,160.5L380.8,159.3L389.6,153.2L392.7,152.9L393.9,143.4L389.8,141.3L390.7,137.3L397.2,133.1L406.7,121.7L414.4,117.1L438.9,115.6L438.7,124.4L440.7,128.8L438.9,138.2L442.9,149.4L444.1,168.2L441.4,184.6L441.6,202.1L440.2,209.5L443.3,210.1L458.1,208.2L462.7,204.1L467.4,207.2L448.7,217.1L435.9,220.0L433.9,216.7L435.9,209.5L421.6,202.0L414.6,196.6L413.7,191.2L409.2,187.7L333.3,189.8Z"/><path class="nw" d="M281.6,198.3L281.6,198.3L281.6,198.3ZM279.8,197.2L279.8,197.2L279.8,197.2ZM245.8,194.6L269.3,194.8L278.1,200.2L279.9,198.6L285.9,203.5L294.2,200.6L298.9,201.4L311.7,193.0L320.2,190.2L320.0,221.3L317.4,222.8L318.5,228.7L314.3,242.8L307.4,250.1L302.8,249.8L297.6,254.9L295.0,262.0L292.6,258.3L289.0,263.6L286.9,271.6L282.0,272.1L276.8,264.2L269.1,267.6L262.7,266.7L253.0,262.1L249.2,254.8L242.4,254.7Z"/><path class="ex" d="M146.5,319.2L150.8,313.3L151.3,308.1L152.3,308.3L153.6,308.4L178.9,310.8L179.0,306.6L182.9,308.0L206.5,309.4L226.9,311.7L260.6,313.7L297.9,315.1L291.1,325.6L287.6,324.8L280.0,329.0L279.7,326.8L272.7,333.4L263.2,337.8L257.8,337.7L252.9,343.6L247.7,345.1L246.8,350.6L222.3,349.4L173.1,345.4L133.1,341.3L138.1,338.5L136.9,331.7L143.4,327.4L141.6,325.2L147.7,322.0Z"/><path class="s13" d="M402.5,284.5L402.5,284.5L402.5,284.5ZM408.4,281.9L416.1,279.7L410.5,286.7L406.2,300.0L402.5,298.2L404.0,290.2ZM402.4,282.1L401.5,282.1L402.4,282.1ZM292.9,293L293.6,297.1L298.1,300.9L304.0,297.8L306.5,300.2L323.7,294.0L323.7,289.7L334.8,272.6L335.5,268.9L341.7,273.0L347.3,262.8L349.6,264.8L357.9,255.3L358.8,248.3L368.2,255.9L370.1,251.4L373.8,256.0L381.2,260.1L382.7,263.4L381.2,267.0L378.9,274.1L383.5,273.0L384.5,276.7L390.9,278.0L398.1,283.8L395.2,295.2L398.2,302.4L394.4,307.0L403.5,306.0L406.3,314.5L323.6,316.4L297.9,315.1L260.6,313.7L270.8,310.8L278.7,302.4L285.6,299.1Z"/><path class="nw" d="M215.1,107.3L215.1,107.3L215.1,107.3ZM208.0,110.3L208.0,110.3L208.0,110.3ZM162.2,63.5L162.2,63.5L162.2,63.5ZM161.0,66.3L161.0,66.3L161.0,66.3ZM159.0,64.9L159.0,64.9L159.0,64.9ZM157.1,66.7L157.1,66.7L157.1,66.7ZM157.8,63.9L157.8,63.9L157.8,63.9ZM157.4,62.4L157.4,62.4L157.4,62.4ZM156.4,67.9L156.4,67.9L156.4,67.9ZM154.0,62.9L154.0,62.9L154.0,62.9ZM136.8,67.3L144.9,67.1L154.0,63.9L157.4,65.6L153.4,72.0L157.1,70.2L161.8,73.7L162.8,74.5L162.8,74.5L166.0,79.6L182.0,86.0L186.7,89.3L197.6,92.5L196.8,94.9L202.3,98.8L200.5,106.4L200.5,106.4L204.2,112.5L197.0,120.6L196.8,125.1L203.4,118.4L206.9,117.2L213.4,108.6L213.1,113.3L205.2,125.3L203.6,133.9L199.5,140.5L199.5,145.2L195.2,155.2L195.6,172.6L147.2,167.3L146.4,164.2L140.8,161.1L139.9,151.8L142.2,149.3L140.2,143.2L140.2,135.3L138.0,131.1L131.3,125.6L130.9,122.4L121.5,115.7L117.8,110.4L120.3,98.4L122.6,95.2L119.2,91.5L123.0,84.6L130.3,81.3L132.2,67.7Z"/><path class="o" d="M0,130.6L16.6,134.6L23.5,141.6L26.9,139.8L35.9,141.6L45.4,148.4L48.8,152.9L49.8,163.6L52.4,169.8L50.8,175.9L53.3,178.0L52.6,198.6L54.1,205.2L58.3,213.3L0,201.1L0,130.6Z"/><path class="s13" d="M269.9,351.3L285.6,347.1L309.3,348.7L313.9,356.4L335.4,356.8L357.4,378.8L354.0,380.0L346.9,387.5L341.6,398.7L329.1,408.1L319.6,411.4L320.1,414.6L311.6,421.4L307.1,419.5L304.0,409.1L301.4,407.6L300.0,398.5L295.1,395.3L291.9,388.2L279.8,376.2L274.0,363.6L265.3,358.5Z"/><path class="ex" d="M438.9,115.6L469.1,113.0L467.6,119.4L469.0,125.0L461.8,129.9L462.3,135.3L457.5,147.8L457.8,167.5L444.1,168.2L442.9,149.4L438.9,138.2L440.7,128.8L438.7,124.4Z"/><path class="o" d="M148.9,459.0L148.9,459.0L148.9,459.0ZM139.6,458.0L139.6,458.0L139.6,458.0ZM132.5,469.6L132.5,469.6L132.5,469.6ZM84.1,462.5L84.1,462.5L84.1,462.5ZM96.6,470L92.6,460.2L87.5,457.1L77.8,463.0L61.3,455.0L47.7,454.9L46.4,451.7L51.7,446.6L51.4,440.2L57.3,429.4L59.0,421.2L54.4,410.7L51.8,401.0L55.5,377.3L55.5,377.3L111.2,385.4L112.7,388.3L110.7,397.8L114.3,401.4L99.9,418.8L96.1,430.7L133.7,435.1L130.8,442.8L136.2,454.7L130.0,457.3L132.7,461.9L136.8,457.2L138.7,461.4L136.8,467.2L132.0,467.0L133.2,470L96.6,470Z"/><path class="s13" d="M481.7,189.9L483.4,193.9L479.5,194.3ZM478.8,190.5L478.8,190.5L478.8,190.5ZM478.6,195.2L478.6,195.2L478.6,195.2ZM475.6,202.5L475.6,202.5L475.6,202.5ZM470.9,199.2L470.5,183.2L477.7,182.3L481.1,189.1L478.1,187.7L477.4,197.4Z"/><text x="320" y="26" text-anchor="middle" class="lm">British North America</text><text x="212" y="219" text-anchor="middle" class="lw">Northwest</text><text x="212" y="241" text-anchor="middle" class="lw">Territory</text><text x="348" y="323" text-anchor="middle" class="lb">The 13</text><text x="348" y="345" text-anchor="middle" class="lb">states</text><text x="192" y="320" text-anchor="middle" class="li">Other</text><text x="192" y="340" text-anchor="middle" class="li">U.S. land</text><text x="600" y="300" text-anchor="middle" class="lm">Atlantic</text><text x="600" y="322" text-anchor="middle" class="lm">Ocean</text><text class="lr" transform="translate(111 335) rotate(-72)" text-anchor="middle">Mississippi River</text></svg><figcaption>The Treaty of Paris (1783) pushed U.S. territory west to the Mississippi River. Simplified map drawn with modern state lines; the Northwest Territory also took in part of present-day Minnesota.</figcaption></figure>
+   <figure class="fig" data-r><svg id="twp" viewBox="0 0 420 440" role="img" aria-label="A township grid of 36 numbered sections, with section 16 highlighted for schools"></svg><figcaption>Land Ordinance of 1785: each township was 6 miles square, split into 36 sections of one square mile. Section 16 was set aside for public schools.</figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<!-- crisis -->
+<section class="slide" data-name="Crises">
+ <div class="in">
+  <p class="kick">Growing crises · 1786</p>
+  <h2>Money troubles turned into anger.</h2>
+  <div class="chain" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+   <div data-r><h3>War debt and bad money</h3><p>Congress and the states had borrowed heavily to fight Britain. Competing paper currencies lost value, causing inflation and trade disputes between states.</p></div>
+   <div data-r><h3>Unpaid veterans</h3><p>In western Massachusetts, many farmers were Revolutionary War veterans who had not been paid on time.</p></div>
+   <div data-r class="hot"><h3>Farms seized</h3><p>When state taxes came due, courts seized farms for unpaid debts — and anger boiled over.</p></div>
+  </div>
+ </div>
+</section>
+
+<!-- shays -->
+<section class="slide" data-name="Shays’ Rebellion">
+ <div class="in">
+  <p class="kick">1786–1787</p>
+  <h2>Shays’ Rebellion</h2>
+  <div class="shg">
+   <figure class="fig" data-r><svg class="map" viewBox="0 0 640 380" role="img" aria-label="Map of Massachusetts with the western counties shaded, an arrow from Pelham south to the Springfield arsenal, and Boston on the coast"><defs><marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path class="ahd" d="M0 0L10 5L0 10z"/></marker></defs><path class="e" d="M400.5,145.6L404.9,141.3L406.5,143.1L413.7,131.9L406.0,135.8L403.2,131.5L409.8,126.7L414.2,131.2L419.2,128.0L425.8,112.1L435.7,112.3L431.3,119.8L437.3,133.0L430.2,131.2L431.3,139.4L423.6,141.3L420.8,148.8L412.6,150.6L409.8,157.0Z"/><path class="w" d="M120.1,50.4L134.4,50.8L206.4,53.3L233.4,54.4L235.0,64.2L241.6,66.7L241.6,76.4L236.1,79.6L235.6,93.6L239.4,97.8L232.3,104.8L233.4,112.8L230.1,117.1L228.4,133.0L222.4,141.3L222.4,128.3L219.1,116.9L202.6,119.8L201.5,114.3L169.0,120.1L169.6,110.3L160.8,111.8L158.0,107.5L143.2,103.9L142.6,91.9L127.2,88.9L131.1,71.2L130.5,66.2L124.5,64.4L131.6,58.0L120.1,58.3Z"/><path class="e" d="M417.5,184.3L441.2,171.5L442.8,157.5L440.6,153.1L445.0,148.8L442.8,144.4L436.8,145.2L447.8,140.3L451.1,147.0L456.6,149.2L452.2,154.5L456.6,162.7L463.7,152.0L472.5,161.1L473.6,169.2L485.2,185.7L484.6,194.6L480.8,201.5L474.2,202.4L475.8,206.6L487.4,215.7L494.0,214.3L498.4,218.5L502.8,233.2L500.6,242.9L496.7,248.0L486.3,252.8L484.6,261.9L473.1,258.4L473.1,268.8L469.2,266.3L467.0,275.2L459.3,274.6L460.4,280.3L453.8,280.4L447.2,253.3L441.7,246.9L425.8,249.6L424.1,241.8L434.0,232.6L430.2,218.5L422.5,211.6Z"/><path class="w" d="M69.5,98.6L83.3,49.4L120.1,50.4L120.1,58.3L131.6,58.0L124.5,64.4L130.5,66.2L131.1,71.2L127.2,88.9L128.3,92.3L121.7,125.5L113.5,123.5L114.0,136.0L123.4,139.4L122.8,152.4L118.4,174.4L112.9,173.5L112.4,184.7L115.1,195.8L57.4,193.5L49.2,193.7L47.5,193.7L45.9,186.3Z"/><path class="e" d="M371.4,207.2L374.1,207.0L417.5,184.3L422.5,211.6L430.2,218.5L434.0,232.6L424.1,241.8L425.8,249.6L441.7,246.9L447.2,253.3L453.8,280.4L452.2,289.9L450.0,281.0L443.4,282.2L439.5,290.8L440.6,298.6L437.3,303.7L423.6,307.7L417.0,304.7L411.5,307.2L409.8,273.9L399.9,270.8L395.6,263.5L390.1,255.1L381.3,250.1L376.9,239.4L378.0,225.0L371.4,226.1Z"/><path class="e" d="M456.6,149.2L463.7,152.0L456.6,162.7L452.2,154.5ZM406.0,135.8L413.7,131.9L406.5,143.1L404.9,141.3ZM356.5,171.7L364.2,166.9L377.4,162.7L379.1,152.5L383.5,152.7L379.6,139.2L388.4,136.2L395.0,138.1L400.5,145.6L409.8,157.0L412.6,150.6L420.8,148.8L423.6,141.3L431.3,139.4L431.8,148.8L436.8,145.2L442.8,144.4L445.0,148.8L440.6,153.1L442.8,157.5L441.2,171.5L417.5,184.3L374.1,207.0L371.4,207.2L371.4,200.1L353.8,200.4L354.3,183.4Z"/><path class="e" d="M540.7,345.4L547.9,349.6L563.8,348.7L573.7,345.8L580.3,333.5L589.1,351.9L588.5,357.2L583.0,360L564.9,359.3L542.4,348.7Z"/><path class="w" d="M123.4,139.4L130.5,133.0L141.0,135.3L142.1,149.2L137.1,154.7L143.2,159.3L145.4,154.3L155.3,155.2L156.9,162.8L171.8,166.2L171.2,160.0L176.2,157.0L179.5,147.4L185.0,148.6L181.1,155.7L186.1,160.4L214.7,156.1L216.3,165.7L220.7,161.2L242.7,153.4L236.1,166.0L246.0,170.7L255.9,170.7L255.9,197.8L198.7,196.9L183.9,197.6L160.8,196.5L159.1,203.5L151.4,204.5L152.0,196.5L122.3,196.0L115.1,195.8L112.4,184.7L112.9,173.5L118.4,174.4L122.8,152.4Z"/><path class="e" d="M390.6,51.3L392.3,50.1L402.1,51.2L401.6,40.1L409.8,33.6L420.3,36.8L425.2,25.7L445.0,20L453.3,25.3L457.7,23.0L458.8,35.9L463.7,60.3L477.5,68.7L484.1,61.2L491.8,67.3L483.0,83.4L470.3,84.6L449.4,90.9L456.0,99.8L446.1,108.7L442.3,107.1L439.5,117.6L435.7,112.3L425.8,112.1L421.9,105.5L424.1,95.5L418.6,94.1L421.4,85.2L425.8,85.2L420.8,77.8L409.3,80.0L390.6,68.0L393.4,65.3Z"/><path class="e" d="M233.4,54.4L287.8,56.4L292.2,56.5L298.8,64.2L298.2,72.6L310.9,70.5L327.9,77.3L325.7,94.3L332.3,95.5L335.1,89.6L347.2,91.6L348.8,96.4L343.9,105.9L346.6,107.5L344.4,118.9L334.0,131.5L340.6,139.7L355.4,135.8L352.1,149.5L344.4,148.6L337.8,158.9L345.0,166.4L352.7,164.4L356.5,171.7L354.3,183.4L353.8,200.4L307.6,202.4L307.0,199.2L260.8,198.1L255.9,197.8L255.9,170.7L246.0,170.7L236.1,166.0L242.7,153.4L244.4,139.7L234.5,141.7L232.3,131.2L228.4,133.0L230.1,117.1L233.4,112.8L232.3,104.8L239.4,97.8L235.6,93.6L236.1,79.6L241.6,76.4L241.6,66.7L235.0,64.2Z"/><path class="w" d="M127.2,88.9L142.6,91.9L143.2,103.9L158.0,107.5L160.8,111.8L169.6,110.3L169.0,120.1L201.5,114.3L202.6,119.8L219.1,116.9L222.4,128.3L222.4,141.3L228.4,133.0L232.3,131.2L234.5,141.7L244.4,139.7L242.7,153.4L220.7,161.2L216.3,165.7L214.7,156.1L186.1,160.4L181.1,155.7L185.0,148.6L179.5,147.4L176.2,157.0L171.2,160.0L171.8,166.2L156.9,162.8L155.3,155.2L145.4,154.3L143.2,159.3L137.1,154.7L142.1,149.2L141.0,135.3L130.5,133.0L123.4,139.4L114.0,136.0L113.5,123.5L121.7,125.5L128.3,92.3Z"/><path class="e" d="M455.5,336.7L465.4,336.7L475.8,320.9L490.7,310.3L496.7,313.0L500.6,325.3L508.8,330.0L514.3,323.0L513.8,337.7L491.2,337.5L474.2,339.1L464.3,347.3ZM476.9,301.4L480.8,304.0L470.9,309.5L462.1,317.7L450.5,322.6L437.9,325.3L441.2,320.7L460.4,314.7Z"/><path class="e" d="M476.9,301.4L482.4,297.9L485.2,290.8L484.6,261.9L486.3,252.8L496.7,248.0L500.6,242.9L507.2,250.5L519.8,256.6L538.5,258.8L543.5,262.8L553.9,255.1L564.3,253.7L579.2,247.8L582.5,243.4L581.9,229.5L578.6,218.7L571.5,224.2L571.5,207.0L568.7,197.3L560.5,191.2L555.5,192.5L552.8,199.4L546.8,188.9L553.9,187.0L565.4,190.2L578.1,200.4L588.0,222.2L592.9,243.2L594.0,267.4L585.8,290.1L584.7,297.9L580.8,296.3L587.4,276.6L583.6,272.5L569.3,273.4L545.7,280.4L529.2,279.0L525.3,284.0L516.0,285.2L507.7,296.1L489.6,297.9L480.8,304.0Z"/><path class="e" d="M292.2,56.5L385.1,59.6L390.6,51.3L393.4,65.3L390.6,68.0L409.3,80.0L420.8,77.8L425.8,85.2L421.4,85.2L418.6,94.1L424.1,95.5L421.9,105.5L425.8,112.1L419.2,128.0L414.2,131.2L409.8,126.7L403.2,131.5L406.0,135.8L404.9,141.3L400.5,145.6L395.0,138.1L388.4,136.2L379.6,139.2L383.5,152.7L379.1,152.5L377.4,162.7L364.2,166.9L356.5,171.7L352.7,164.4L345.0,166.4L337.8,158.9L344.4,148.6L352.1,149.5L355.4,135.8L340.6,139.7L334.0,131.5L344.4,118.9L346.6,107.5L343.9,105.9L348.8,96.4L347.2,91.6L335.1,89.6L332.3,95.5L325.7,94.3L327.9,77.3L310.9,70.5L298.2,72.6L298.8,64.2Z"/><path class="arr" d="M214 133 Q230 153 196 171" marker-end="url(#ah)"/><circle cx="216" cy="123" r="7" fill="var(--ink)"/><text x="220" y="107" text-anchor="middle" class="li">Pelham · Shays’ home</text><rect x="178" y="175" width="16" height="16" fill="var(--red)"/><text x="172" y="217" text-anchor="start" class="lred">Springfield arsenal</text><circle cx="421" cy="130" r="7" fill="var(--ink)"/><text x="435" y="136" text-anchor="start" class="li">Boston</text><text x="24" y="40" text-anchor="start" class="lred">Western Massachusetts</text></svg><figcaption>Massachusetts, drawn with modern county lines. Shaded: the western counties where the uprising began.</figcaption></figure>
+   <div class="chain v">
+    <div data-r class="hot"><h3>Courts shut down</h3><p>Former Continental Army captain <b>Daniel Shays</b> led farmers to close local courts and stop foreclosures.</p></div>
+    <div data-r><h3>March on Springfield</h3><p>The farmers marched toward the federal arsenal in Springfield.</p></div>
+    <div data-r><h3>Militia steps in</h3><p>Massachusetts militia, not a national army, finally put down the uprising.</p></div>
+   </div>
+  </div>
+  <p class="alarm" data-r>Leaders across the country were alarmed: <em>What if the national government couldn’t stop a larger crisis?</em></p>
+ </div>
+</section>
+
+<!-- 12 exit -->
+<section class="slide" data-name="Exit ticket">
+ <div class="in exit">
+  <div>
+   <p class="kick">Quick classroom check</p>
+   <div class="prompt" style="margin-top:14px" data-r>
+    <h3>Exit ticket</h3>
+    <p class="q">Why did the writers of the Articles make the national government weak on purpose, and what problem did that cause when states argued over money or unrest broke out?</p>
+   </div>
+   <div class="prompt" data-r>
+    <h3>Debate</h3>
+    <p class="q">Imagine you are a small-state delegate in 1787. Why might you hesitate to give up the “one state, one vote” rule even when the Articles aren’t working smoothly?</p>
+   </div>
+  </div>
+  <div class="timer">
+   <span>Writing time</span>
+   <p id="clock">3:00</p>
+   <div class="row">
+    <button class="btn" id="t-go">Start</button>
+    <button class="btn" id="t-add">+1 min</button>
+    <button class="btn" id="t-rst">Reset</button>
+   </div>
+  </div>
+ </div>
+</section>
+
+</main>
+
+<footer class="bot">
+ <div class="ctl">
+  <button class="btn" id="prev" aria-label="Previous">←</button>
+  <button class="btn" id="next" aria-label="Next">→</button>
+ </div>
+ <div class="rail" id="rail" aria-label="Scenes"></div>
+ <div class="ctl">
+  <button class="btn" id="rev" aria-pressed="false" title="Reveal points one at a time (R)">Reveal</button>
+  <button class="btn" id="fs" title="Fullscreen (F)">Fullscreen</button>
+ </div>
+ <p class="keys" style="width:100%;margin:0"><kbd>←</kbd> <kbd>→</kbd> or <kbd>Space</kbd> to move · <kbd>R</kbd> reveal mode · <kbd>F</kbd> fullscreen</p>
+</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const deck=$('deck'),slides=[...deck.querySelectorAll('.slide')],N=slides.length;
+let cur=0,mode='law',votes=[];
+
+/* ring */
+const ab=['NH','MA','RI','CT','NY','NJ','PA','DE','MD','VA','NC','SC','GA'];
+const full=['New Hampshire','Massachusetts','Rhode Island','Connecticut','New York','New Jersey','Pennsylvania','Delaware','Maryland','Virginia','North Carolina','South Carolina','Georgia'];
+{
+ const pts=ab.map((a,i)=>{const t=i/13*Math.PI*2-Math.PI/2;return[200+150*Math.cos(t),200+150*Math.sin(t),a]});
+ $('ring').innerHTML=`<circle cx="200" cy="200" r="150" fill="none" stroke="var(--line)" stroke-width="1"/>
+ <circle cx="200" cy="200" r="46" fill="none" stroke="var(--red)" stroke-width="1.5" stroke-dasharray="3 6"/>
+ <text x="200" y="205" text-anchor="middle" font-family="Space Grotesk" font-size="14" fill="var(--red)">Congress</text>
+ <g class="rot">${pts.map(([x,y])=>`<line x1="200" y1="200" x2="${x}" y2="${y}" stroke="var(--line)" stroke-dasharray="2 6"/>`).join('')}
+ ${pts.map(([x,y,a])=>`<g transform="translate(${x} ${y})"><circle r="24" fill="var(--ink)"/><text y="5" text-anchor="middle" font-family="Space Grotesk" font-weight="700" font-size="14" fill="var(--bg)">${a}</text></g>`).join('')}</g>`;
+}
+
+/* timeline */
+{
+ const y0=1776,y1=1790,p=y=>((y-y0)/(y1-y0)*100).toFixed(2);
+ const ev=[
+  ['Drafted','Continental Congress',1777],
+  ['Ratified','All 13 states agree',1781],
+  ['Treaty of Paris','Independence recognized',1783],
+  ['Land Ordinance','Western land surveyed',1785],
+  ["Shays’ Rebellion",'Western Massachusetts',1786,1787,1],
+  ['Northwest Ordinance','Path to statehood',1787],
+  ['Replaced','U.S. Constitution',1789,0,1]];
+ const ticks=[1777,1779,1781,1783,1785,1787,1789];
+ $('tl').innerHTML=ev.map(([a,b,y,e,r])=>`<div class="row" data-r><div class="lab"><b>${a} · ${e?y+'–'+e:y}</b><span>${b}</span></div><div class="trk"><div class="life" style="left:${p(1781)}%;width:${p(1789)-p(1781)}%"></div>${e?`<div class="span" style="left:${p(y)}%;width:${p(e)-p(y)}%;background:var(--red)"></div>`:''}<div class="dot ${r?'red':''}" style="left:${p(y)}%"></div></div></div>`).join('')
+ +`<div class="axis"><span></span><div class="ticks">${ticks.map(t=>`<span style="left:${p(t)}%">${t}</span>`).join('')}</div></div>`;
+}
+
+/* powers */
+{
+ const rows=[
+  ['Declare war and negotiate peace treaties','<b>Tax citizens</b> directly — had to ask the states for money, and they often refused'],
+  ['Appoint ambassadors and make alliances','<b>Regulate trade</b> between states or with foreign countries'],
+  ['Manage relations with Native American nations','<b>Enforce laws</b> or raise a permanent national army without state troops'],
+  ['Run the postal service and set weights and measures','<b>Create a single national currency</b> — states issued competing money']];
+ $('pw').innerHTML=`<div class="h">What Congress could do</div><div class="h no">What Congress could not do</div>`+rows.map(([a,b])=>`<div class="c" data-r>${a}</div><div class="c no" data-r>${b}</div>`).join('');
+}
+
+/* stress test */
+{
+ const t=[
+  ['Can it pay its bills?','Congress could not tax. It could only ask the states for money, and they often refused.'],
+  ['Can it enforce its laws?','No president to carry out laws, no national courts, and no power to make the states obey.'],
+  ['Can it keep order?','No permanent national army without state troops. When unrest broke out, the states were on their own.']];
+ $('test').innerHTML=t.map(([q,a],i)=>`<button id="st${i}" aria-pressed="false"><span class="q">${q}</span><span class="v">Tap to test</span><span class="a">${a}</span></button>`).join('');
+ t.forEach((_,i)=>{const b=$('st'+i);b.onclick=()=>{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);b.querySelector('.v').textContent=on?'Fails':'Tap to test'}});
+}
+
+
+/* township */
+{
+ let s='';
+ for(let r=0;r<6;r++)for(let c=0;c<6;c++){
+  const n=r%2===0?r*6+(6-c):r*6+c+1,x=30+c*62,y=30+r*62,k=n===16?' class="sc"':'';
+  s+=`<rect${k} x="${x}" y="${y}" width="58" height="58" rx="6"/><text${k} x="${x+29}" y="${y+(n===16?30:35)}" text-anchor="middle">${n}</text>`;
+ }
+ s+=`<text class="edge" x="210" y="420" text-anchor="middle">6 miles</text><text class="edge" x="14" y="216" text-anchor="middle" transform="rotate(-90 14 216)">6 miles</text>`;
+ s+=`<text class="edge" x="${30+2*62+29}" y="${30+2*62+51}" text-anchor="middle" style="fill:#fff;font-size:13px">schools</text>`;
+ $('twp').innerHTML=s;
+}
+
+/* vote sim */
+const need=()=>mode==='law'?9:13;
+$('states').innerHTML=ab.map((a,i)=>`<button id="vs${i}" aria-pressed="false" title="${full[i]}"><b>${a}</b><span>${full[i]}</span></button>`).join('');
+function drawVote(){
+ const y=votes.filter(Boolean).length,n=need();
+ ab.forEach((_,i)=>$('vs'+i).setAttribute('aria-pressed',!!votes[i]));
+ $('yes').textContent=y;
+ $('fill').style.width=(y/13*100)+'%';
+ $('need').style.left=(n/13*100)+'%';
+ $('m-law').setAttribute('aria-pressed',mode==='law');$('m-amend').setAttribute('aria-pressed',mode!=='law');
+ const v=$('verdict'),w=$('why'),miss=n-y;
+ if(y>=n){v.textContent=mode==='law'?'The law passes.':'The amendment passes.';v.className='pass';
+  w.textContent=mode==='law'?`${y} of 13 states agreed — at least 9 were required.`:'Every single state agreed. Under the Articles, it almost never happened.'}
+ else{v.textContent=mode==='law'?'The law fails.':'The amendment fails.';v.className='fail';
+  w.textContent=mode==='law'?`${miss} more state${miss>1?'s':''} needed. Just 5 states could block any major law.`:`${miss===1?'One state':miss+' states'} said no — and one “no” was enough to block any change.`}
+ save();
+}
+ab.forEach((_,i)=>$('vs'+i).onclick=()=>{votes[i]=!votes[i];drawVote()});
+$('m-law').onclick=()=>{mode='law';drawVote()};
+$('m-amend').onclick=()=>{mode='amend';drawVote()};
+$('v-all').onclick=()=>{votes=ab.map(()=>true);drawVote()};
+$('v-clr').onclick=()=>{votes=[];drawVote()};
+$('v-rand').onclick=()=>{votes=ab.map(()=>Math.random()<.66);drawVote()};
+
+/* nav */
+$('rail').innerHTML=slides.map((s,i)=>`<button id="r${i}" aria-label="Scene ${i+1}: ${s.dataset.name}" title="${s.dataset.name}"></button>`).join('');
+slides.forEach((_,i)=>$('r'+i).onclick=()=>go(i));
+function paint(){
+ $('num').textContent=`${cur+1} / ${N}`;
+ slides.forEach((_,i)=>{const r=$('r'+i);r.className=i<cur?'done':i===cur?'cur':''});
+ history.replaceState(null,'','#s'+(cur+1));
+ save();
+}
+function go(i,smooth=true){
+ cur=Math.max(0,Math.min(N-1,i));
+ deck.scrollTo({left:cur*deck.clientWidth,behavior:smooth&&!matchMedia('(prefers-reduced-motion:reduce)').matches?'smooth':'auto'});
+ paint();
+}
+let st;
+deck.addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(()=>{const i=Math.round(deck.scrollLeft/deck.clientWidth);if(i!==cur){cur=i;paint()}},80)});
+const rs=new ResizeObserver(()=>deck.scrollTo({left:cur*deck.clientWidth}));rs.observe(deck);
+
+/* reveal */
+const hidden=()=>[...slides[cur].querySelectorAll('[data-r]:not(.on)')];
+const shown=()=>[...slides[cur].querySelectorAll('[data-r].on')];
+function next(){
+ if(document.body.classList.contains('reveal')){const h=hidden();if(h.length){h[0].classList.add('on');return}}
+ if(cur<N-1)go(cur+1);
+}
+function prev(){
+ if(document.body.classList.contains('reveal')){const s=shown();if(s.length){s[s.length-1].classList.remove('on');return}}
+ if(cur>0)go(cur-1);
+}
+function setReveal(on){
+ document.body.classList.toggle('reveal',on);$('rev').setAttribute('aria-pressed',on);
+ document.querySelectorAll('[data-r]').forEach(e=>e.classList.toggle('on',!on));
+ if(on)slides.slice(0,cur).forEach(s=>s.querySelectorAll('[data-r]').forEach(e=>e.classList.add('on')));
+}
+$('next').onclick=next;$('prev').onclick=prev;
+$('rev').onclick=()=>setReveal(!document.body.classList.contains('reveal'));
+function fs(){try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}}
+$('fs').onclick=fs;
+addEventListener('keydown',e=>{
+ if(e.metaKey||e.ctrlKey||e.altKey)return;
+ const onBtn=e.target.closest&&e.target.closest('button');
+ const k=e.key;
+ if(k==='ArrowRight'||k==='PageDown'||(k===' '&&!onBtn)){e.preventDefault();next()}
+ else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();prev()}
+ else if(k==='Home'){e.preventDefault();go(0)}
+ else if(k==='End'){e.preventDefault();go(N-1)}
+ else if(k==='r'||k==='R')$('rev').click();
+ else if(k==='f'||k==='F')fs();
+});
+
+/* timer */
+let left=180,tick=null;
+const show=()=>{const c=$('clock');c.textContent=`${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}`;c.classList.toggle('zero',left===0)};
+$('t-go').onclick=()=>{if(tick){clearInterval(tick);tick=null;$('t-go').textContent='Start'}else{if(!left)left=180;tick=setInterval(()=>{left=Math.max(0,left-1);show();if(!left){clearInterval(tick);tick=null;$('t-go').textContent='Start'}},1000);$('t-go').textContent='Pause'}};
+$('t-add').onclick=()=>{left+=60;show()};
+$('t-rst').onclick=()=>{clearInterval(tick);tick=null;left=180;$('t-go').textContent='Start';show()};
+
+/* state */
+function save(){window.claude?.hot?.snapshot?.(()=>({cur,mode,votes}))}
+function start(d){
+ d=d||{};
+ votes=Array.isArray(d.votes)?d.votes:[true,true,true,false,true,true,true,false,true,true,false,false,false];
+ mode=d.mode==='amend'?'amend':'law';
+ const h=/^#s(\d+)$/.exec(location.hash);
+ cur=Number.isInteger(d.cur)?d.cur:h?+h[1]-1:0;
+ setReveal(false);drawVote();
+ requestAnimationFrame(()=>go(cur,false));
+}
+addEventListener('hashchange',()=>{const h=/^#s(\d+)$/.exec(location.hash);if(h&&+h[1]-1!==cur)go(+h[1]-1)});
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
